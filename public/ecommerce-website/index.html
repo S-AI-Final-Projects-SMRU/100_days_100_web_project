@@ -24,10 +24,10 @@
         <header class="navbar" id="main-nav">
             <div class="nav-container">
                 <!-- Logo -->
-                <div class="logo" onclick="navigateTo('home')">
+                <a href="#home" class="logo" onclick="navigateTo('home')" aria-label="Luxe Home">
                     <i class="ph-fill ph-storefront"></i>
                     <span>Luxe.</span>
-                </div>
+                </a>
 
                 <!-- Desktop Links -->
                 <nav class="nav-links">
@@ -40,23 +40,23 @@
                 <!-- Search Bar -->
                 <div class="search-bar">
                     <i class="ph ph-magnifying-glass"></i>
-                    <input type="text" id="global-search" placeholder="Search products...">
+                    <input type="text" id="global-search" placeholder="Search products..." aria-label="Search products">
                 </div>
 
                 <!-- Nav Actions -->
                 <div class="nav-actions">
-                    <button class="icon-btn" id="theme-toggle" aria-label="Toggle Dark Mode">
+                    <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle Dark Mode" aria-pressed="false">
                         <i class="ph ph-moon"></i>
                     </button>
-                    <button class="icon-btn" onclick="openWishlist()" aria-label="Wishlist">
+                    <button type="button" class="icon-btn" onclick="openWishlist()" aria-label="Wishlist">
                         <i class="ph ph-heart"></i>
                         <span class="badge" id="wishlist-badge">0</span>
                     </button>
-                    <button class="icon-btn" onclick="openCart()" aria-label="Cart">
+                    <button type="button" class="icon-btn" onclick="openCart()" aria-label="Cart">
                         <i class="ph ph-shopping-cart"></i>
                         <span class="badge" id="cart-badge">0</span>
                     </button>
-                    <button class="icon-btn mobile-menu-btn" onclick="toggleMobileMenu()">
+                    <button type="button" class="icon-btn mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle navigation menu">
                         <i class="ph ph-list"></i>
                     </button>
                 </div>
@@ -78,8 +78,8 @@
                         <h1>Elevate Your Everyday Style</h1>
                         <p>Discover premium quality apparel, electronics, and accessories designed for the modern lifestyle. Up to 40% off on selected items.</p>
                         <div class="hero-buttons">
-                            <button class="btn btn-primary" onclick="navigateTo('shop')">Shop Now <i class="ph ph-arrow-right"></i></button>
-                            <button class="btn btn-secondary" onclick="scrollToFeatured()">View Trending</button>
+                            <button type="button" class="btn btn-primary" onclick="navigateTo('shop')">Shop Now <i class="ph ph-arrow-right"></i></button>
+                            <button type="button" class="btn btn-secondary" onclick="scrollToFeatured()">View Trending</button>
                         </div>
                     </div>
                 </section>
@@ -91,22 +91,22 @@
                         <p>Explore our wide range of premium collections.</p>
                     </div>
                     <div class="category-grid">
-                        <div class="category-card" onclick="filterByCategory('electronics')">
+                        <button type="button" class="category-card" onclick="filterByCategory('electronics')">
                             <i class="ph ph-devices"></i>
                             <h3>Tech & Electronics</h3>
-                        </div>
-                        <div class="category-card" onclick="filterByCategory('fashion')">
+                        </button>
+                        <button type="button" class="category-card" onclick="filterByCategory('fashion')">
                             <i class="ph ph-t-shirt"></i>
                             <h3>Apparel & Fashion</h3>
-                        </div>
-                        <div class="category-card" onclick="filterByCategory('home')">
+                        </button>
+                        <button type="button" class="category-card" onclick="filterByCategory('home')">
                             <i class="ph ph-armchair"></i>
                             <h3>Home & Living</h3>
-                        </div>
-                        <div class="category-card" onclick="filterByCategory('accessories')">
+                        </button>
+                        <button type="button" class="category-card" onclick="filterByCategory('accessories')">
                             <i class="ph ph-watch"></i>
                             <h3>Accessories</h3>
-                        </div>
+                        </button>
                     </div>
                 </section>
 
@@ -1675,10 +1675,10 @@
             <div class="footer-container">
                 <!-- Brand Column -->
                 <div class="footer-col brand-col">
-                    <div class="logo footer-logo" onclick="navigateTo('home')">
+                    <a href="#home" class="logo footer-logo" onclick="navigateTo('home')" aria-label="Luxe Home">
                         <i class="ph-fill ph-storefront"></i>
                         <span>Luxe.</span>
-                    </div>
+                    </a>
                     <p class="text-sm text-muted mt-3">Redefining modern e-commerce with premium products, sleek design, and exceptional customer service.</p>
                     <div class="payment-methods-footer mt-3">
                         <i class="ph-fill ph-visa-logo"></i>
