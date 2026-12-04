@@ -4,6 +4,7 @@
 body {
     margin: 0;
     min-height: 100vh;
+    background-color: #07100b;
     background-image: url(images/image.png);
     background-size: cover;
     background-position: center center;
@@ -16,6 +17,38 @@ body {
     position: relative;
     background-color: rgba(0, 0, 0, 0.5);
     overflow: hidden;
+}
+
+.asset-fallback-notice {
+    display: none;
+    position: absolute;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 15;
+    padding: 8px 14px;
+    background-color: rgba(7, 16, 11, 0.92);
+    border: 1px solid rgb(71, 231, 63);
+    border-radius: 4px;
+    color: rgb(71, 231, 63);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    text-align: center;
+    max-width: 90%;
+}
+
+.main.asset-fallback {
+    background: radial-gradient(circle at center, rgba(16, 40, 26, 0.9) 0%, rgba(5, 10, 8, 0.98) 100%);
+}
+
+.main.asset-fallback .asset-fallback-notice {
+    display: block;
+}
+
+.main.asset-fallback .hotspot {
+    border: 1px dashed rgba(71, 231, 63, 0.65);
+    background-color: rgba(71, 231, 63, 0.08);
 }
 
 .container {
