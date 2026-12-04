@@ -32,12 +32,28 @@ HFT Liquidity Sandbox is an interactive web-based simulation that demonstrates h
 hft-liquidity-sandbox/
 │
 ├── index.html
-├── style.css
-├── script.js
-├── assets/
-├── images/
+├── styles.css
+├── app.js
 └── README.md
 ```
+
+---
+
+## 🧪 Running & Testing (`R60-T002`)
+
+Serve the project locally from the repository root:
+
+```bash
+npx serve public/hft-liquidity-sandbox -p 3000
+```
+
+To run the automated Playwright layout, overflow, and telemetry regression test at `360×800` and `1280×800` (requires Node.js and Chromium installed via `npx playwright install chromium`):
+
+```bash
+node tests/course/r60-t002.mjs
+```
+
+The check starts a local `serve` server on an ephemeral port, verifies unique metric anchors (`#lastPriceMetric`, `#spreadMetric`, `#depthMetric`, `#latencyMetric`), live simulation updates, content order, zero horizontal overflow, and zero clipped controls across both viewports, rejects unexpected page errors, and cleans up the browser and server on exit.
 
 ---
 
