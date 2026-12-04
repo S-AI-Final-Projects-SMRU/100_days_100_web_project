@@ -1,0 +1,143 @@
+{
+  "chromiumVersion": "159.0.8154.6",
+  "mobile360x800": {
+    "pageErrors": [],
+    "innerWidth": 360,
+    "innerHeight": 800,
+    "docScrollWidth": 360,
+    "docScrollHeight": 935,
+    "bodyOverflowY": "auto",
+    "counts": {
+      "terminalContainer": 1,
+      "lastPriceMetric": 1,
+      "spreadMetric": 1,
+      "depthMetric": 1,
+      "latencyMetric": 1,
+      "tradingCanvas": 1
+    },
+    "panel": {
+      "left": 0,
+      "top": 0,
+      "right": 360,
+      "bottom": 574.59375,
+      "width": 360,
+      "height": 574.59375
+    },
+    "viewportArea": {
+      "left": 0,
+      "top": 574.59375,
+      "right": 360,
+      "bottom": 934.765625,
+      "width": 360,
+      "height": 360.171875
+    },
+    "viewportHeader": {
+      "left": 16,
+      "top": 590.59375,
+      "right": 344,
+      "bottom": 605.59375,
+      "width": 328,
+      "height": 15
+    },
+    "titleText": {
+      "left": 32,
+      "top": 590.59375,
+      "right": 327.171875,
+      "bottom": 605.59375,
+      "width": 295.171875,
+      "height": 15
+    },
+    "instructionPad": {
+      "left": 16,
+      "top": 431,
+      "right": 344,
+      "bottom": 554.59375,
+      "width": 328,
+      "height": 123.59375
+    },
+    "canvas": {
+      "left": 16,
+      "top": 620.59375,
+      "right": 344,
+      "bottom": 918.765625,
+      "width": 328,
+      "height": 298.171875
+    },
+    "values": {
+      "lastPrice": "$100.00",
+      "spread": "$0.10",
+      "depth": "1804 Lots",
+      "latency": "0.00 μs"
+    }
+  },
+  "desktop1280x800": {
+    "pageErrors": [],
+    "innerWidth": 1280,
+    "innerHeight": 800,
+    "docScrollWidth": 1280,
+    "docScrollHeight": 800,
+    "bodyOverflowY": "hidden",
+    "counts": {
+      "terminalContainer": 1,
+      "lastPriceMetric": 1,
+      "spreadMetric": 1,
+      "depthMetric": 1,
+      "latencyMetric": 1,
+      "tradingCanvas": 1
+    },
+    "panel": {
+      "left": 0,
+      "top": 0,
+      "right": 290,
+      "bottom": 800,
+      "width": 290,
+      "height": 800
+    },
+    "viewportArea": {
+      "left": 290,
+      "top": 0,
+      "right": 1280,
+      "bottom": 800,
+      "width": 990,
+      "height": 800
+    },
+    "viewportHeader": {
+      "left": 310,
+      "top": 20,
+      "right": 1260,
+      "bottom": 35,
+      "width": 950,
+      "height": 15
+    },
+    "titleText": {
+      "left": 326,
+      "top": 20,
+      "right": 621.171875,
+      "bottom": 35,
+      "width": 295.171875,
+      "height": 15
+    },
+    "instructionPad": {
+      "left": 25,
+      "top": 599.609375,
+      "right": 263,
+      "bottom": 775,
+      "width": 238,
+      "height": 175.390625
+    },
+    "canvas": {
+      "left": 310,
+      "top": 50,
+      "right": 1260,
+      "bottom": 780,
+      "width": 950,
+      "height": 730
+    },
+    "values": {
+      "lastPrice": "$100.00",
+      "spread": "$0.10",
+      "depth": "1847 Lots",
+      "latency": "0.00 μs"
+    }
+  }
+}
