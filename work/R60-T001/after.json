@@ -1,0 +1,96 @@
+{
+  "chromiumVersion": "159.0.8154.6",
+  "pageErrors": [],
+  "navStops": [
+    {
+      "tag": "A",
+      "id": null,
+      "className": "logo",
+      "ariaLabel": "Luxe Home",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "outlineColor": "rgb(59, 130, 246)",
+      "focusVisible": true
+    },
+    {
+      "tag": "A",
+      "id": null,
+      "className": "nav-link active",
+      "ariaLabel": null,
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "outlineColor": "rgb(59, 130, 246)",
+      "focusVisible": true
+    },
+    {
+      "tag": "A",
+      "id": null,
+      "className": "nav-link",
+      "ariaLabel": null,
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "outlineColor": "rgb(59, 130, 246)",
+      "focusVisible": true
+    },
+    {
+      "tag": "A",
+      "id": null,
+      "className": "nav-link",
+      "ariaLabel": null,
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "outlineColor": "rgb(59, 130, 246)",
+      "focusVisible": true
+    },
+    {
+      "tag": "A",
+      "id": null,
+      "className": "nav-link",
+      "ariaLabel": null,
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "outlineColor": "rgb(59, 130, 246)",
+      "focusVisible": true
+    },
+    {
+      "tag": "INPUT",
+      "id": "global-search",
+      "className": "",
+      "ariaLabel": "Search products",
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "outlineColor": "rgb(15, 23, 42)",
+      "focusVisible": true
+    },
+    {
+      "tag": "BUTTON",
+      "id": "theme-toggle",
+      "className": "icon-btn",
+      "ariaLabel": "Toggle Dark Mode",
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "outlineColor": "rgb(15, 23, 42)",
+      "focusVisible": true
+    },
+    {
+      "tag": "BUTTON",
+      "id": null,
+      "className": "icon-btn",
+      "ariaLabel": "Wishlist",
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "outlineColor": "rgb(15, 23, 42)",
+      "focusVisible": true
+    },
+    {
+      "tag": "BUTTON",
+      "id": null,
+      "className": "icon-btn",
+      "ariaLabel": "Cart",
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "outlineColor": "rgb(15, 23, 42)",
+      "focusVisible": true
+    }
+  ]
+}
