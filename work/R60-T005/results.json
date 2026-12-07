@@ -1,0 +1,221 @@
+{
+  "check": "R60-T005",
+  "targetPage": "public/password_generator_pro/index.html",
+  "anchors": [
+    "#themeToggle",
+    "#uppercase",
+    "#lowercase",
+    "#numbers"
+  ],
+  "status": "PASS",
+  "ranAt": "2026-12-07T13:47:56.461Z",
+  "toolVersions": {
+    "node": "v26.14.0",
+    "playwright": "1.65.2",
+    "serve": "^14.2.6",
+    "chromium": "159.0.8154.6"
+  },
+  "fixtures": {
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "deviceScaleFactor": 1,
+    "reducedMotion": "reduce",
+    "prngSeed": "0x12345678",
+    "fixedTimestampMs": 1700000000000,
+    "clipboardStubbed": true,
+    "externalNetworkBlocked": true
+  },
+  "expected": {
+    "contextsMatchExactly": true,
+    "emptySelectionOutput": "Select options!",
+    "mediumLength": 14,
+    "mediumStrength": "Medium",
+    "strongStrength": "Strong",
+    "externalRequestsBlocked": 0,
+    "pageErrors": 0,
+    "consoleErrors": 0
+  },
+  "actual": {
+    "contextsMatchExactly": true,
+    "mediumPassword": "ub6P9lrqP35fqZ",
+    "strongPassword": "l)Yf$Mfb7s40cd",
+    "copiedHistory": [
+      "ub6P9lrqP35fqZ",
+      "l)Yf$Mfb7s40cd"
+    ],
+    "localAssetsLoaded": [
+      "/",
+      "style.css",
+      "script.js"
+    ],
+    "externalRequestsAttempted": 0,
+    "pageErrors": 0,
+    "consoleErrors": 0
+  },
+  "contextA": {
+    "localAssetUrls": [
+      "/",
+      "style.css",
+      "script.js"
+    ],
+    "blockedExternalUrls": [],
+    "pageErrors": [],
+    "consoleErrors": [],
+    "initialState": {
+      "themeText": "☀️",
+      "controlsChecked": {
+        "uppercase": false,
+        "lowercase": true,
+        "numbers": false,
+        "symbols": false
+      },
+      "sliderValue": "10",
+      "lengthText": "10",
+      "passwordValue": "",
+      "strengthText": "Weak",
+      "layout": {
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "themeRect": {
+          "x": 1214,
+          "y": 15,
+          "width": 41,
+          "height": 38
+        },
+        "cardRect": {
+          "x": 450,
+          "y": 131.5,
+          "width": 380,
+          "height": 457
+        },
+        "topbarRect": {
+          "x": 0,
+          "y": 0,
+          "width": 1280,
+          "height": 68
+        },
+        "fontFamily": "Arial, Helvetica, sans-serif",
+        "bodyBackground": "rgb(15, 23, 42)"
+      }
+    },
+    "emptyGuardState": {
+      "passwordValue": "Select options!",
+      "strengthText": "Weak",
+      "indicatorWidth": "0%"
+    },
+    "mediumState": {
+      "lengthText": "14",
+      "passwordValue": "ub6P9lrqP35fqZ",
+      "passwordLength": 14,
+      "hasUpper": true,
+      "hasLower": true,
+      "hasNumber": true,
+      "hasSymbol": false,
+      "strengthText": "Medium",
+      "indicatorWidth": "75%",
+      "indicatorBackground": "orange",
+      "copiedHistory": [
+        "ub6P9lrqP35fqZ"
+      ]
+    },
+    "strongState": {
+      "passwordValue": "l)Yf$Mfb7s40cd",
+      "passwordLength": 14,
+      "hasUpper": true,
+      "hasLower": true,
+      "hasNumber": true,
+      "hasSymbol": true,
+      "strengthText": "Strong",
+      "indicatorWidth": "100%",
+      "indicatorBackground": "limegreen",
+      "copiedHistory": [
+        "ub6P9lrqP35fqZ",
+        "l)Yf$Mfb7s40cd"
+      ]
+    }
+  },
+  "contextB": {
+    "localAssetUrls": [
+      "/",
+      "style.css",
+      "script.js"
+    ],
+    "blockedExternalUrls": [],
+    "pageErrors": [],
+    "consoleErrors": [],
+    "initialState": {
+      "themeText": "☀️",
+      "controlsChecked": {
+        "uppercase": false,
+        "lowercase": true,
+        "numbers": false,
+        "symbols": false
+      },
+      "sliderValue": "10",
+      "lengthText": "10",
+      "passwordValue": "",
+      "strengthText": "Weak",
+      "layout": {
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "themeRect": {
+          "x": 1214,
+          "y": 15,
+          "width": 41,
+          "height": 38
+        },
+        "cardRect": {
+          "x": 450,
+          "y": 131.5,
+          "width": 380,
+          "height": 457
+        },
+        "topbarRect": {
+          "x": 0,
+          "y": 0,
+          "width": 1280,
+          "height": 68
+        },
+        "fontFamily": "Arial, Helvetica, sans-serif",
+        "bodyBackground": "rgb(15, 23, 42)"
+      }
+    },
+    "emptyGuardState": {
+      "passwordValue": "Select options!",
+      "strengthText": "Weak",
+      "indicatorWidth": "0%"
+    },
+    "mediumState": {
+      "lengthText": "14",
+      "passwordValue": "ub6P9lrqP35fqZ",
+      "passwordLength": 14,
+      "hasUpper": true,
+      "hasLower": true,
+      "hasNumber": true,
+      "hasSymbol": false,
+      "strengthText": "Medium",
+      "indicatorWidth": "75%",
+      "indicatorBackground": "orange",
+      "copiedHistory": [
+        "ub6P9lrqP35fqZ"
+      ]
+    },
+    "strongState": {
+      "passwordValue": "l)Yf$Mfb7s40cd",
+      "passwordLength": 14,
+      "hasUpper": true,
+      "hasLower": true,
+      "hasNumber": true,
+      "hasSymbol": true,
+      "strengthText": "Strong",
+      "indicatorWidth": "100%",
+      "indicatorBackground": "limegreen",
+      "copiedHistory": [
+        "ub6P9lrqP35fqZ",
+        "l)Yf$Mfb7s40cd"
+      ]
+    }
+  }
+}

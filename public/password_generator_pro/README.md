@@ -92,6 +92,22 @@ Run locally
 
 ---
 
+## 🧪 Regression Testing (R60-T005)
+
+Source anchors inspected in [index.html](index.html):
+- `#themeToggle`: header button (`☀️`) positioned in `.topbar` (currently renders without a theme-toggle handler in [script.js](script.js); Dark mode remains listed under Future Enhancements).
+- `#uppercase`, `#lowercase`, `#numbers` (plus `#symbols`): character-set checkboxes inside `.checks` controlling `generatePassword()`.
+
+Run the deterministic Playwright regression check from the repository root:
+
+```bash
+node tests/course/r60-t005.mjs
+```
+
+The test starts a local `serve` instance on `public/password_generator_pro`, blocks non-local network requests, locks viewport/font fixtures, stubs `crypto.getRandomValues`, `Math.random`, `Date.now`, and `navigator.clipboard.writeText`, and verifies that two fresh browser contexts produce identical DOM states and generated passwords with zero page or console errors.
+
+---
+
 ## 🤝 Contributing
 
 Contributions are welcome.
