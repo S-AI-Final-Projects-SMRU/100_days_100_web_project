@@ -151,6 +151,16 @@ Preview the production build:
 npm run preview
 ```
 
+### Automated Regression Test (`R60-T004`)
+
+From the repository root (with dependencies installed in both the repository root and `public/TodoList-React-TS-Tailwind`, plus Playwright Chromium installed via `npx playwright install chromium`):
+
+```bash
+node tests/course/r60-t004.mjs
+```
+
+The test starts the Vite dev server (`npm run dev`), mounts `#root` under React `<StrictMode>`, stubs native `window.print()`, verifies repeated initialization and double interactions (rapid task additions, dark-mode toggles, tag creation/reset, filters, and reload) produce single updates with unique IDs and no leaked timers/listeners or page errors, and cleans up browser and server processes on exit.
+
 ---
 
 ## 🚀 Usage

@@ -1,0 +1,35 @@
+{
+  "mountCounts": {
+    "rootChildren": 1,
+    "headers": 1,
+    "todolists": 1,
+    "tagRadios": 2
+  },
+  "afterRapidAdd": {
+    "storedCount": 2,
+    "ids": [
+      "tl-e90f6b27-174f-4daa-8404-4179c8c7cace",
+      "tl-6bafb24c-3fd6-4ea1-8889-1c639b72df56"
+    ],
+    "uniqueIds": 2,
+    "domCards": 2
+  },
+  "darkToggle": {
+    "initialDark": true,
+    "afterFirstToggle": false,
+    "afterSecondToggle": true
+  },
+  "printCalls": 2,
+  "tagsAfterDup": [
+    "personal",
+    "work",
+    "study"
+  ],
+  "afterReload": {
+    "headers": 1,
+    "todolists": 1,
+    "domCards": 2
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}
