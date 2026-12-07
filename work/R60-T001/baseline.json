@@ -1,0 +1,41 @@
+{
+  "task": "R60-T001",
+  "page": "public/ecommerce-website/index.html",
+  "baselineChecks": {
+    "regressionTestCommand": "node tests/course/r60-t001.mjs",
+    "regressionTestExitCode": 1,
+    "regressionTestError": "AssertionError [ERR_ASSERTION]: Expected next Tab stop to be Navbar Logo (#main-nav .logo)",
+    "probeObservations": {
+      "pageErrors": [
+        "scrollToFeatured is not defined"
+      ],
+      "tabStops": [
+        { "tag": "A", "className": "nav-link active", "text": "Home", "outlineStyle": "auto", "outlineWidth": "1px" },
+        { "tag": "A", "className": "nav-link", "text": "Shop", "outlineStyle": "auto", "outlineWidth": "1px" },
+        { "tag": "A", "className": "nav-link", "text": "Orders", "outlineStyle": "auto", "outlineWidth": "1px" },
+        { "tag": "A", "className": "nav-link", "text": "Contact", "outlineStyle": "auto", "outlineWidth": "1px" },
+        { "tag": "INPUT", "id": "global-search", "outlineStyle": "none", "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px" },
+        { "tag": "BUTTON", "id": "theme-toggle", "outlineStyle": "none", "boxShadow": "none" },
+        { "tag": "BUTTON", "ariaLabel": "Wishlist", "outlineStyle": "none", "boxShadow": "none" },
+        { "tag": "BUTTON", "ariaLabel": "Cart", "outlineStyle": "none", "boxShadow": "none" },
+        { "tag": "BUTTON", "className": "btn btn-primary", "text": "Shop Now", "outlineStyle": "none", "boxShadow": "none" },
+        { "tag": "BUTTON", "className": "btn btn-secondary", "text": "View Trending", "outlineStyle": "none", "boxShadow": "none" }
+      ],
+      "skippedControls": [
+        "#main-nav .logo (div with onclick, not focusable)",
+        "#view-home .category-card (div with onclick, tabIndex: -1, filterByCategory undefined)"
+      ],
+      "themeToggleBaseline": {
+        "beforeBg": "rgb(248, 250, 252)",
+        "afterEnterClassName": "theme-dark",
+        "afterEnterBg": "rgb(2, 6, 23)"
+      },
+      "globalSearchBaseline": {
+        "typed": "Watch",
+        "hash": "#shop",
+        "shopActive": true,
+        "count": 2
+      }
+    }
+  }
+}

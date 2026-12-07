@@ -145,6 +145,16 @@ button {
     background: none;
 }
 
+/* Preserve clear keyboard focus indicators across all interactive controls */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
 /* =========================================
    3. TYPOGRAPHY & UTILITY CLASSES
    ========================================= */
@@ -563,6 +573,9 @@ h4 { font-size: 1rem; }
 }
 
 .category-card {
+    width: 100%;
+    font: inherit;
+    color: inherit;
     background-color: var(--bg-surface);
     border: 1px solid var(--border-color);
     border-radius: var(--border-radius-lg);

@@ -324,36 +324,7 @@ const finalProducts = [
 
 products.push(...finalProducts);
 
-// --- 3. APP INITIALIZATION ---
-document.addEventListener('DOMContentLoaded', () => {
-    // 1. Initial UI Setup
-    updateBadges();
-    
-    // 2. Hide Loader
-    const loader = document.getElementById('loading-screen');
-    if (loader) {
-        setTimeout(() => loader.classList.add('hidden'), 800);
-    }
-    
-    // 3. Render Initial Shop View (if applicable)
-    renderProductGrid(products, 'main-shop-grid');
-    renderProductGrid(products.slice(0, 4), 'home-product-grid'); // Show only first 4 on home
-    
-    // 4. Setup Global Listeners
-    setupEventListeners();
-});
-
-function setupEventListeners() {
-    // Theme Toggle
-    document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
-    
-    // Scroll to Top Listener
-    window.addEventListener('scroll', () => {
-        const btt = document.getElementById('back-to-top');
-        if (window.scrollY > 300) btt.classList.add('visible');
-        else btt.classList.remove('visible');
-    });
-}
+// App initialization and global listeners are registered in Part 12.
 /* ==========================================================================
    LUXE E-COMMERCE | MAIN APPLICATION SCRIPT
    Part 4: Routing System & Navigation
@@ -412,22 +383,23 @@ function closeMobileMenu() {
     }
 }
 
-// --- THEME TOGGLE LOGIC ---
-function toggleTheme() {
-    const body = document.body;
-    const themeToggleBtn = document.getElementById('theme-toggle').querySelector('i');
-    
-    if (body.classList.contains('theme-light')) {
-        body.classList.replace('theme-light', 'theme-dark');
-        themeToggleBtn.classList.replace('ph-moon', 'ph-sun');
-        currentTheme = 'theme-dark';
-    } else {
-        body.classList.replace('theme-dark', 'theme-light');
-        themeToggleBtn.classList.replace('ph-sun', 'ph-moon');
-        currentTheme = 'theme-light';
+// --- HERO & CATEGORY NAVIGATION HELPERS ---
+function scrollToFeatured() {
+    const featured = document.getElementById('featured');
+    if (featured) {
+        featured.scrollIntoView({ behavior: 'smooth' });
     }
-    
-    localStorage.setItem('luxe_theme', currentTheme);
+}
+
+function filterByCategory(category) {
+    const categoryFilter = document.getElementById('category-filter');
+    if (categoryFilter) {
+        categoryFilter.value = category;
+    }
+    if (window.location.hash !== '#shop') {
+        navigateTo('shop');
+    }
+    applyFilters();
 }
 
 // --- UTILITY: SCROLL TO TOP ---
@@ -687,8 +659,8 @@ function renderProductGrid(productList, containerId) {
                 <div class="product-image">
                     <img src="${product.image}" alt="${product.title}" loading="lazy">
                     <div class="product-actions-overlay">
-                        <button class="btn-icon wishlist-btn" onclick="toggleWishlist(${product.id})"><i class="ph ph-heart"></i></button>
-                        <button class="btn-icon quick-view-btn" onclick="openQuickView(${product.id})"><i class="ph ph-eye"></i></button>
+                        <button type="button" class="btn-icon wishlist-btn" onclick="toggleWishlist(${product.id})" aria-label="Add to Wishlist"><i class="ph ph-heart"></i></button>
+                        <button type="button" class="btn-icon quick-view-btn" onclick="openQuickView(${product.id})" aria-label="Quick View"><i class="ph ph-eye"></i></button>
                     </div>
                 </div>
                 <div class="product-info">
@@ -962,15 +934,18 @@ function toggleFaq(btn) {
 // --- 3. THEME TOGGLE LOGIC ---
 function toggleTheme() {
     const body = document.body;
-    const themeToggleBtn = document.getElementById('theme-toggle').querySelector('i');
+    const themeButton = document.getElementById('theme-toggle');
+    const themeToggleIcon = themeButton?.querySelector('i');
     
     if (body.classList.contains('theme-light')) {
         body.classList.replace('theme-light', 'theme-dark');
-        themeToggleBtn.classList.replace('ph-moon', 'ph-sun');
+        themeToggleIcon?.classList.replace('ph-moon', 'ph-sun');
+        themeButton?.setAttribute('aria-pressed', 'true');
         currentTheme = 'theme-dark';
     } else {
         body.classList.replace('theme-dark', 'theme-light');
-        themeToggleBtn.classList.replace('ph-sun', 'ph-moon');
+        themeToggleIcon?.classList.replace('ph-sun', 'ph-moon');
+        themeButton?.setAttribute('aria-pressed', 'false');
         currentTheme = 'theme-light';
     }
     
@@ -1010,10 +985,14 @@ function setupEventListeners() {
 // Ensures UI reflects stored state after page refresh
 function hydrateUI() {
     const savedTheme = localStorage.getItem('luxe_theme');
+    const themeButton = document.getElementById('theme-toggle');
     if (savedTheme === 'theme-dark') {
         document.body.classList.replace('theme-light', 'theme-dark');
-        const icon = document.querySelector('#theme-toggle i');
+        const icon = themeButton?.querySelector('i');
         if (icon) icon.classList.replace('ph-moon', 'ph-sun');
+        themeButton?.setAttribute('aria-pressed', 'true');
+    } else {
+        themeButton?.setAttribute('aria-pressed', 'false');
     }
     
     // Initial Render
