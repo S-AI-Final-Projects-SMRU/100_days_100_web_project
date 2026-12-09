@@ -1,0 +1,206 @@
+{
+  "check": "R60-T006",
+  "targetPage": "public/dropdown_navbar/index.html",
+  "anchors": [
+    "#navbar",
+    "#grocery",
+    "#grocery-dd",
+    "#mobile"
+  ],
+  "status": "PASS",
+  "ranAt": "2026-12-09T09:14:42.743Z",
+  "toolVersions": {
+    "node": "v26.14.0",
+    "playwright": "1.65.2",
+    "serve": "^14.2.6",
+    "chromium": "159.0.8154.6"
+  },
+  "expected": {
+    "featurePresent": {
+      "noticeHidden": true,
+      "navbarGlassBg": "rgba(15, 23, 42, 0.8)",
+      "dropdownToggleWorks": true,
+      "pageErrors": 0
+    },
+    "featureAbsent": {
+      "noticeVisible": true,
+      "navbarSolidFallbackBg": "rgb(15, 23, 42)",
+      "backdropFilter": "none",
+      "dropdownToggleWorks": true,
+      "imageFallbackApplied": true,
+      "pageErrors": 0
+    }
+  },
+  "actual": {
+    "featurePresent": {
+      "mode": "feature-present",
+      "pageErrors": [],
+      "unexpectedFailedLocalRequests": [],
+      "abortedExternalRequestsCount": 0,
+      "initial": {
+        "htmlClasses": [
+          "scroll-smooth"
+        ],
+        "duplicateIdCounts": {
+          "navbar": 1,
+          "grocery": 1,
+          "groceryDd": 1,
+          "mobile": 1,
+          "appliances": 1
+        },
+        "navbar": {
+          "position": "fixed",
+          "height": 82,
+          "backgroundColor": "rgba(15, 23, 42, 0.8)",
+          "backdropFilter": "blur(12px)"
+        },
+        "notice": {
+          "hiddenAttr": true,
+          "display": "none",
+          "text": ""
+        },
+        "groceryExpanded": "false",
+        "groceryDdDisplay": "none",
+        "mobileExpanded": "false",
+        "mobileDdDisplay": "none",
+        "images": [
+          {
+            "complete": true,
+            "naturalWidth": 1,
+            "fallbackApplied": false
+          },
+          {
+            "complete": true,
+            "naturalWidth": 1,
+            "fallbackApplied": false
+          },
+          {
+            "complete": true,
+            "naturalWidth": 1,
+            "fallbackApplied": false
+          }
+        ]
+      },
+      "afterGrocery": {
+        "groceryExpanded": "true",
+        "groceryDdDisplay": "block",
+        "groceryDdVisibility": "visible",
+        "groceryDdBox": {
+          "width": 224,
+          "height": 140
+        },
+        "mobileExpanded": "false",
+        "mobileDdDisplay": "none"
+      },
+      "afterMobile": {
+        "groceryExpanded": "false",
+        "groceryDdDisplay": "none",
+        "mobileExpanded": "true",
+        "mobileDdDisplay": "block",
+        "mobileDdVisibility": "visible",
+        "mobileDdBox": {
+          "width": 224,
+          "height": 140
+        }
+      },
+      "afterOutsideClick": {
+        "groceryExpanded": "false",
+        "groceryDdDisplay": "none",
+        "mobileExpanded": "false",
+        "mobileDdDisplay": "none"
+      },
+      "mobileMenuState": {
+        "menuToggleExpanded": "true",
+        "menuDisplay": "block",
+        "mobileGroceryExpanded": "true",
+        "mobileGroceryDdDisplay": "block"
+      }
+    },
+    "featureAbsent": {
+      "mode": "feature-absent",
+      "pageErrors": [],
+      "unexpectedFailedLocalRequests": [],
+      "abortedExternalRequestsCount": 11,
+      "initial": {
+        "htmlClasses": [
+          "scroll-smooth",
+          "no-tailwind-cdn",
+          "no-backdrop-filter"
+        ],
+        "duplicateIdCounts": {
+          "navbar": 1,
+          "grocery": 1,
+          "groceryDd": 1,
+          "mobile": 1,
+          "appliances": 1
+        },
+        "navbar": {
+          "position": "fixed",
+          "height": 82,
+          "backgroundColor": "rgb(15, 23, 42)",
+          "backdropFilter": "none"
+        },
+        "notice": {
+          "hiddenAttr": false,
+          "display": "block",
+          "text": "Fallback mode active: External Tailwind CDN unavailable (using built-in CSS fallback); CSS backdrop-filter unsupported (using solid high-contrast surfaces). Core dropdown navigation remains enabled."
+        },
+        "groceryExpanded": "false",
+        "groceryDdDisplay": "none",
+        "mobileExpanded": "false",
+        "mobileDdDisplay": "none",
+        "images": [
+          {
+            "complete": true,
+            "naturalWidth": 200,
+            "fallbackApplied": true
+          },
+          {
+            "complete": true,
+            "naturalWidth": 200,
+            "fallbackApplied": true
+          },
+          {
+            "complete": true,
+            "naturalWidth": 200,
+            "fallbackApplied": true
+          }
+        ]
+      },
+      "afterGrocery": {
+        "groceryExpanded": "true",
+        "groceryDdDisplay": "block",
+        "groceryDdVisibility": "visible",
+        "groceryDdBox": {
+          "width": 208,
+          "height": 128
+        },
+        "mobileExpanded": "false",
+        "mobileDdDisplay": "none"
+      },
+      "afterMobile": {
+        "groceryExpanded": "false",
+        "groceryDdDisplay": "none",
+        "mobileExpanded": "true",
+        "mobileDdDisplay": "block",
+        "mobileDdVisibility": "visible",
+        "mobileDdBox": {
+          "width": 208,
+          "height": 128
+        }
+      },
+      "afterOutsideClick": {
+        "groceryExpanded": "false",
+        "groceryDdDisplay": "none",
+        "mobileExpanded": "false",
+        "mobileDdDisplay": "none"
+      },
+      "mobileMenuState": {
+        "menuToggleExpanded": "true",
+        "menuDisplay": "block",
+        "mobileGroceryExpanded": "true",
+        "mobileGroceryDdDisplay": "block"
+      }
+    }
+  }
+}
