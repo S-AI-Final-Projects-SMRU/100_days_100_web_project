@@ -8,37 +8,39 @@
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              50: "#f0f9ff",
-              100: "#e0f2fe",
-              200: "#bae6fd",
-              300: "#7dd3fc",
-              400: "#38bdf8",
-              500: "#0ea5e9",
-              600: "#0284c7",
-              700: "#0369a1",
-              800: "#075985",
-              900: "#0c4a6e",
-              950: "#082f49",
+    if (window.tailwind) {
+      window.tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                50: "#f0f9ff",
+                100: "#e0f2fe",
+                200: "#bae6fd",
+                300: "#7dd3fc",
+                400: "#38bdf8",
+                500: "#0ea5e9",
+                600: "#0284c7",
+                700: "#0369a1",
+                800: "#075985",
+                900: "#0c4a6e",
+                950: "#082f49",
+              },
             },
-          },
-          animation: {
-            float: "float 6s ease-in-out infinite",
-            "pulse-slow": "pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite",
-          },
-          keyframes: {
-            float: {
-              "0%, 100%": { transform: "translateY(0)" },
-              "50%": { transform: "translateY(-20px)" },
+            animation: {
+              float: "float 6s ease-in-out infinite",
+              "pulse-slow": "pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+            },
+            keyframes: {
+              float: {
+                "0%, 100%": { transform: "translateY(0)" },
+                "50%": { transform: "translateY(-20px)" },
+              },
             },
           },
         },
-      },
-    };
+      };
+    }
   </script>
 
   <style>
@@ -48,18 +50,244 @@
       font-family: "Plus Jakarta Sans", sans-serif;
     }
 
+    :where(.hidden),
+    [hidden] {
+      display: none;
+    }
+
+    /* Solid high-contrast surfaces used when backdrop-filter is unsupported */
     .glass {
-      background: rgba(15, 23, 42, 0.8);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
 
     .glass-light {
-      background: rgba(255, 255, 255, 0.03);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.05);
+      background: #1e293b;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    @supports ((backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px))) {
+      .glass {
+        background: rgba(15, 23, 42, 0.8);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .glass-light {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+    }
+
+    /* Runtime fallback when CSS.supports reports backdrop-filter unavailable */
+    .no-backdrop-filter .glass {
+      background: #0f172a;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .no-backdrop-filter .glass-light {
+      background: #1e293b;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Fallback navbar & layout rules when external Tailwind CDN is unavailable */
+    .no-tailwind-cdn body {
+      margin: 0;
+      background: #020617;
+      color: #e2e8f0;
+      min-height: 100vh;
+    }
+
+    .no-tailwind-cdn #navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 50;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .no-tailwind-cdn #navbar > div {
+      max-width: 80rem;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .no-tailwind-cdn #navbar > div > div {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 5rem;
+    }
+
+    .no-tailwind-cdn #navbar .flex {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .no-tailwind-cdn #navbar svg {
+      width: 1rem;
+      height: 1rem;
+      flex-shrink: 0;
+    }
+
+    .no-tailwind-cdn #navbar .h-10 svg {
+      width: 1.5rem;
+      height: 1.5rem;
+    }
+
+    .no-tailwind-cdn #navbar .relative {
+      position: relative;
+    }
+
+    .no-tailwind-cdn #navbar button:not(.hidden) {
+      background: transparent;
+      color: #e2e8f0;
+      border: 1px solid transparent;
+      border-radius: 0.5rem;
+      padding: 0.5rem 0.75rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font: inherit;
+    }
+
+    .no-tailwind-cdn #navbar button:hover,
+    .no-tailwind-cdn #navbar button[aria-expanded="true"] {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+    }
+
+    .no-tailwind-cdn #navbar [id$="-dd"]:not(.hidden),
+    .no-tailwind-cdn #navbar #user-menu:not(.hidden) {
+      display: block;
+      position: absolute;
+      left: 0;
+      top: 100%;
+      min-width: 13rem;
+      padding-top: 0.5rem;
+      z-index: 60;
+    }
+
+    .no-tailwind-cdn #navbar #user-menu:not(.hidden) {
+      left: auto;
+      right: 0;
+      border-radius: 0.75rem;
+      background: #1e293b;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 0.5rem;
+    }
+
+    .no-tailwind-cdn #navbar [id$="-dd"] > div {
+      border-radius: 0.75rem;
+      padding: 0.5rem;
+      background: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .no-tailwind-cdn #navbar [id$="-dd"] a,
+    .no-tailwind-cdn #navbar #user-menu a {
+      display: block;
+      padding: 0.5rem 0.75rem;
+      color: #e2e8f0;
+      text-decoration: none;
+      border-radius: 0.5rem;
+    }
+
+    .no-tailwind-cdn #navbar [id$="-dd"] a:hover,
+    .no-tailwind-cdn #navbar #user-menu a:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #38bdf8;
+    }
+
+    @media (min-width: 768px) {
+      .no-tailwind-cdn #navbar .hidden.md\:block {
+        display: block;
+      }
+      .no-tailwind-cdn #navbar .md\:hidden {
+        display: none;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .no-tailwind-cdn #navbar .hidden.md\:block {
+        display: none;
+      }
+      .no-tailwind-cdn #navbar .md\:hidden:not(.hidden) {
+        display: flex;
+      }
+      .no-tailwind-cdn #navbar #mobile-menu-content:not(.hidden),
+      .no-tailwind-cdn #navbar #mobile-menu-content [id^="mobile-"]:not(.hidden) {
+        display: block;
+      }
+    }
+
+    .no-tailwind-cdn main {
+      padding: 6.5rem 1.5rem 3rem;
+      max-width: 80rem;
+      margin: 0 auto;
+    }
+
+    .no-tailwind-cdn #feature-fallback-notice:not(.hidden) {
+      display: block;
+      margin: 0 auto 1.5rem;
+      max-width: 56rem;
+      padding: 0.875rem 1.25rem;
+      border-radius: 0.75rem;
+      background: #451a03;
+      border: 1px solid #f59e0b;
+      color: #fde68a;
+    }
+
+    .no-tailwind-cdn #grocery-product-grid,
+    .no-tailwind-cdn #mobile-product-grid,
+    .no-tailwind-cdn #appliances-product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .no-tailwind-cdn #grocery-product-grid img,
+    .no-tailwind-cdn #mobile-product-grid img,
+    .no-tailwind-cdn #appliances-product-grid img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 0.75rem;
+      display: block;
+    }
+
+    .no-tailwind-cdn a[href="/"] {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      position: fixed;
+      left: 1rem;
+      bottom: 1rem;
+      z-index: 100;
+      padding: 0.5rem 0.875rem;
+      border-radius: 0.5rem;
+      background: #1e293b;
+      color: #3b82f6;
+      border: 1px solid #3b82f6;
+      text-decoration: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-in {
+        animation: none;
+        opacity: 1;
+      }
     }
 
     .hero-gradient {
@@ -122,8 +350,8 @@
 <body class="bg-slate-950 text-slate-200 selection:bg-brand-500/30 selection:text-brand-200 min-h-screen">
   <a href="/"
     class="fixed left-6 top-6 z-[100] flex items-center gap-2 rounded-lg bg-[#1e293b] px-4 py-2 text-sm font-semibold text-[#3b82f6] transition-all hover:bg-[#3b82f6] hover:text-white border border-[#3b82f6]">
-
-    <path d="m15 18-6-6 6-6" />
+    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="m15 18-6-6 6-6" />
     </svg>
     Back to Home
   </a>
@@ -374,6 +602,12 @@
     </section>
 
     <div class="flex flex-col justify-center items-center text-center min-h-[40vh] px-4">
+      <div id="feature-fallback-notice"
+        role="status"
+        aria-live="polite"
+        hidden
+        class="hidden mb-6 max-w-4xl rounded-xl border border-amber-400/40 bg-amber-950/80 px-5 py-3 text-sm font-medium text-amber-200 shadow-lg">
+      </div>
       <div id="welcome-text"
         class="text-gray-200 text-xl md:text-2xl font-semibold tracking-wide max-w-4xl leading-relaxed bg-slate-900/50 p-8 rounded-2xl border border-slate-800/80 shadow-xl backdrop-blur-sm">
         Dropdown Menus Available Under Grocery, Mobile, Appliances, Vehicle,
@@ -381,13 +615,13 @@
       </div>
     </div>
 
-    <section id="grocery" class="py-12 max-w-7xl mx-auto px-4">
+    <section id="grocery-section" class="py-12 max-w-7xl mx-auto px-4">
       <div id="grocery-product-grid" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
     </section>
-    <section id="mobile" class="py-12 max-w-7xl mx-auto px-4">
+    <section id="mobile-section" class="py-12 max-w-7xl mx-auto px-4">
       <div id="mobile-product-grid" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
     </section>
-    <section id="appliances" class="py-12 max-w-7xl mx-auto px-4">
+    <section id="appliances-section" class="py-12 max-w-7xl mx-auto px-4">
       <div id="appliances-product-grid" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
     </section>
   </main>
@@ -484,6 +718,44 @@
       { button: "user-btn", menu: "user-menu" },
     ];
 
+    const FALLBACK_CARD_IMAGE =
+      "data:image/svg+xml;charset=utf-8," +
+      encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#0f172a"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="18">Image unavailable offline</text></svg>',
+      );
+
+    function applyFeatureSupportFallbacks() {
+      const hasTailwind = typeof window.tailwind !== "undefined";
+      const hasBackdropFilter =
+        typeof window.CSS !== "undefined" &&
+        typeof window.CSS.supports === "function" &&
+        (window.CSS.supports("backdrop-filter", "blur(12px)") ||
+          window.CSS.supports("-webkit-backdrop-filter", "blur(12px)"));
+
+      const reasons = [];
+      if (!hasTailwind) {
+        document.documentElement.classList.add("no-tailwind-cdn");
+        reasons.push("External Tailwind CDN unavailable (using built-in CSS fallback)");
+      }
+      if (!hasBackdropFilter) {
+        document.documentElement.classList.add("no-backdrop-filter");
+        reasons.push("CSS backdrop-filter unsupported (using solid high-contrast surfaces)");
+      }
+
+      const notice = document.getElementById("feature-fallback-notice");
+      if (notice) {
+        if (reasons.length > 0) {
+          notice.textContent = `Fallback mode active: ${reasons.join("; ")}. Core dropdown navigation remains enabled.`;
+          notice.classList.remove("hidden");
+          notice.removeAttribute("hidden");
+        } else {
+          notice.textContent = "";
+          notice.classList.add("hidden");
+          notice.setAttribute("hidden", "");
+        }
+      }
+    }
+
     function closeAllDropdowns() {
       dropdowns.forEach(({ menu, button }) => {
         const dropdown = document.getElementById(menu);
@@ -497,7 +769,10 @@
             "pointer-events-none",
           );
         }
-        if (btn) btn.classList.remove("bg-white/5", "text-white");
+        if (btn) {
+          btn.classList.remove("bg-white/5", "text-white");
+          btn.setAttribute("aria-expanded", "false");
+        }
       });
     }
 
@@ -506,6 +781,8 @@
       const dropdown = document.getElementById(menu);
 
       if (btn && dropdown) {
+        btn.setAttribute("aria-expanded", "false");
+        btn.setAttribute("aria-controls", menu);
         btn.addEventListener("click", function (e) {
           e.stopPropagation();
           const isHidden = dropdown.classList.contains("hidden");
@@ -520,6 +797,7 @@
               "pointer-events-none",
             );
             btn.classList.add("bg-white/5", "text-white");
+            btn.setAttribute("aria-expanded", "true");
           }
         });
       }
@@ -532,8 +810,12 @@
     const mobileMenu = document.getElementById("mobile-menu-content");
 
     if (mobileBtn && mobileMenu) {
+      mobileBtn.setAttribute("aria-expanded", "false");
+      mobileBtn.setAttribute("aria-controls", "mobile-menu-content");
       mobileBtn.addEventListener("click", () => {
+        const willShow = mobileMenu.classList.contains("hidden");
         mobileMenu.classList.toggle("hidden");
+        mobileBtn.setAttribute("aria-expanded", String(willShow));
       });
     }
 
@@ -548,9 +830,13 @@
       const targetBtn = document.getElementById(btn);
       const targetMenu = document.getElementById(dd);
       if (targetBtn && targetMenu) {
+        targetBtn.setAttribute("aria-expanded", "false");
+        targetBtn.setAttribute("aria-controls", dd);
         targetBtn.addEventListener("click", (e) => {
           e.stopPropagation();
+          const willShow = targetMenu.classList.contains("hidden");
           targetMenu.classList.toggle("hidden");
+          targetBtn.setAttribute("aria-expanded", String(willShow));
         });
       }
     });
@@ -577,14 +863,23 @@
             <p class="text-slate-400 text-xs mb-4 flex-1">${p.desc}</p>
             <div class="flex items-center justify-between pt-4 border-t border-white/5">
               <span class="text-xl font-black text-white">${p.price}</span>
-              <button class="rounded-xl px-5 py-2.5 text-xs font-bold text-white bg-brand-500 hover:bg-brand-400 transition-all">Add to Cart</button>
+              <button type="button" class="rounded-xl px-5 py-2.5 text-xs font-bold text-white bg-brand-500 hover:bg-brand-400 transition-all">Add to Cart</button>
             </div>
           `;
+        const imgEl = card.querySelector("img");
+        if (imgEl) {
+          imgEl.addEventListener("error", () => {
+            if (imgEl.dataset.fallbackApplied === "true") return;
+            imgEl.dataset.fallbackApplied = "true";
+            imgEl.src = FALLBACK_CARD_IMAGE;
+          });
+        }
         grid.appendChild(card);
       });
     }
 
     document.addEventListener("DOMContentLoaded", () => {
+      applyFeatureSupportFallbacks();
       ["grocery", "mobile", "appliances"].forEach((id) =>
         renderProducts(id, id),
       );

@@ -1,0 +1,89 @@
+{
+  "capturedAt": "2026-12-09T09:06:44.274Z",
+  "target": "public/dropdown_navbar/index.html",
+  "offlineAbort": {
+    "mode": "offline-abort",
+    "externalUrls": [
+      "https://cdn.tailwindcss.com/",
+      "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap",
+      "https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=600&q=80",
+      "https://images.unsplash.com/photo-1519162808019-7de1683fa2ad?auto=format&fit=crop&w=600&q=80",
+      "https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=600&q=80",
+      "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=80",
+      "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=600&q=80",
+      "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=600&q=80",
+      "https://images.unsplash.com/photo-1621972750749-0fbb1abb7736?auto=format&fit=crop&w=600&q=80",
+      "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=600&q=80",
+      "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80"
+    ],
+    "pageErrors": [
+      "tailwind is not defined"
+    ],
+    "consoleErrors": [
+      "Failed to load resource: net::ERR_FAILED",
+      "Failed to load resource: net::ERR_FAILED",
+      "Failed to load resource: net::ERR_FAILED",
+      "Failed to load resource: net::ERR_FAILED",
+      "Failed to load resource: net::ERR_FAILED",
+      "Failed to load resource: net::ERR_FAILED",
+      "Failed to load resource: net::ERR_FAILED",
+      "Failed to load resource: net::ERR_FAILED",
+      "Failed to load resource: net::ERR_FAILED",
+      "Failed to load resource: net::ERR_FAILED",
+      "Failed to load resource: net::ERR_FAILED"
+    ],
+    "beforeClick": {
+      "hasTailwindGlobal": false,
+      "duplicateIdCounts": {
+        "navbar": 1,
+        "grocery": 2,
+        "groceryDd": 1,
+        "mobile": 2,
+        "appliances": 2
+      },
+      "navbarStyle": {
+        "position": "static",
+        "backgroundColor": "rgba(15, 23, 42, 0.8)",
+        "backdropFilter": "blur(12px)",
+        "rect": {
+          "x": 8,
+          "y": 26,
+          "width": 1264,
+          "height": 2339.46875,
+          "top": 26,
+          "right": 1272,
+          "bottom": 2365.46875,
+          "left": 8
+        }
+      },
+      "backHomeRect": {
+        "x": 8,
+        "y": 8,
+        "width": 100.484375,
+        "height": 18,
+        "top": 8,
+        "right": 108.484375,
+        "bottom": 26,
+        "left": 8
+      },
+      "groceryBtnText": "Grocery",
+      "groceryDdDisplay": "block",
+      "groceryDdVisibility": "visible",
+      "groceryDdClasses": "hidden invisible absolute left-0 top-full pt-2 opacity-0 transition-all z-50",
+      "mobileDdDisplay": "block",
+      "renderedCardsCount": 3
+    },
+    "afterGroceryClick": {
+      "groceryDdDisplay": "block",
+      "groceryDdVisibility": "visible",
+      "groceryDdClasses": "absolute left-0 top-full pt-2 transition-all z-50",
+      "mobileDdDisplay": "block"
+    },
+    "afterMobileClick": {
+      "groceryDdDisplay": "block",
+      "groceryDdClasses": "absolute left-0 top-full pt-2 transition-all z-50 hidden invisible opacity-0 scale-95 pointer-events-none",
+      "mobileDdDisplay": "block",
+      "mobileDdClasses": "absolute left-0 top-full pt-2 transition-all z-50"
+    }
+  }
+}
