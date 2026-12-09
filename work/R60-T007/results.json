@@ -1,0 +1,182 @@
+{
+  "check": "R60-T007",
+  "targetPage": "public/Glassmorphism-Generator/index.html",
+  "anchors": [
+    "#preview-card",
+    "#theme-toggle",
+    "#blur-val",
+    "#blur"
+  ],
+  "status": "PASS",
+  "ranAt": "2026-12-09T16:19:12.986Z",
+  "toolVersions": {
+    "node": "v26.14.0",
+    "playwright": "1.65.2",
+    "serve": "^14.2.6",
+    "chromium": "159.0.8154.6"
+  },
+  "inputs": {
+    "initial": {
+      "blur": "10",
+      "opacity": "0.2",
+      "color": "#ffffff",
+      "shadow": "0.3",
+      "theme": "light"
+    },
+    "walkthrough": {
+      "blur": "24",
+      "opacity": "0.45",
+      "color": "#38bdf8",
+      "shadow": "0.5",
+      "themeToggleClicks": 2,
+      "copyClick": true
+    },
+    "viewports": {
+      "desktop": {
+        "width": 1280,
+        "height": 720
+      },
+      "mobile": {
+        "width": 390,
+        "height": 844
+      }
+    }
+  },
+  "expected": {
+    "initialBlurVal": "10px",
+    "updatedBlurVal": "24px",
+    "updatedCardBg": "rgba(56, 189, 248, 0.45)",
+    "updatedCardBackdrop": "blur(24px)",
+    "darkThemeBodyBg": "rgb(31, 41, 55)",
+    "desktopContainerDirection": "row",
+    "mobileContainerDirection": "column",
+    "clipboardCopiedMatchesCssOutput": true,
+    "pageErrors": 0,
+    "consoleErrors": 0
+  },
+  "actual": {
+    "localRequests": [
+      "/",
+      "/style.css",
+      "/script.js"
+    ],
+    "externalBlockedCount": 0,
+    "pageErrorsCount": 0,
+    "consoleErrorsCount": 0,
+    "initial": {
+      "blurInput": "10",
+      "blurVal": "10px",
+      "opacityInput": "0.2",
+      "opacityVal": "0.2",
+      "colorInput": "#ffffff",
+      "shadowInput": "0.3",
+      "shadowVal": "0.3",
+      "cssOutput": "background: rgba(255, 255, 255, 0.2);\nbackdrop-filter: blur(10px);\n-webkit-backdrop-filter: blur(10px);\nborder: 1px solid rgba(255, 255, 255, 0.3);\nbox-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);",
+      "themeToggleText": "🌙",
+      "bodyDark": false,
+      "bodyBg": "rgb(243, 244, 246)",
+      "cssVars": {
+        "glassBlur": "10px",
+        "glassAlpha": "0.2",
+        "glassShadow": "0.3"
+      },
+      "cardStyle": {
+        "backgroundColor": "rgba(255, 255, 255, 0.2)",
+        "backdropFilter": "blur(10px)",
+        "boxShadow": "rgba(0, 0, 0, 0.3) 0px 8px 32px 0px"
+      },
+      "layout": {
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "containerFlexDirection": "row",
+        "previewRect": {
+          "x": 140,
+          "y": 60,
+          "width": 468,
+          "height": 600,
+          "top": 60,
+          "right": 608,
+          "bottom": 660,
+          "left": 140
+        },
+        "controlsRect": {
+          "x": 608,
+          "y": 60,
+          "width": 532,
+          "height": 600,
+          "top": 60,
+          "right": 1140,
+          "bottom": 660,
+          "left": 608
+        },
+        "cardRect": {
+          "x": 214,
+          "y": 291,
+          "width": 320,
+          "height": 138,
+          "top": 291,
+          "right": 534,
+          "bottom": 429,
+          "left": 214
+        },
+        "themeToggleRect": {
+          "x": 1066,
+          "y": 92,
+          "width": 42,
+          "height": 42,
+          "top": 92,
+          "right": 1108,
+          "bottom": 134,
+          "left": 1066
+        }
+      }
+    },
+    "afterWalkthrough": {
+      "blurVal": "24px",
+      "opacityVal": "0.45",
+      "shadowVal": "0.5",
+      "cssOutput": "background: rgba(56, 189, 248, 0.45);\nbackdrop-filter: blur(24px);\n-webkit-backdrop-filter: blur(24px);\nborder: 1px solid rgba(255, 255, 255, 0.3);\nbox-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);",
+      "themeToggleText": "☀️",
+      "themeToggleBg": "rgb(255, 255, 255)",
+      "bodyDark": true,
+      "bodyBg": "rgb(31, 41, 55)",
+      "cardStyle": {
+        "backgroundColor": "rgba(56, 189, 248, 0.45)",
+        "backdropFilter": "blur(24px)",
+        "boxShadow": "rgba(0, 0, 0, 0.5) 0px 8px 32px 0px"
+      },
+      "copyBtnText": "Copied!",
+      "copyBtnHasCopiedClass": true,
+      "copiedTexts": [
+        "background: rgba(56, 189, 248, 0.45);\nbackdrop-filter: blur(24px);\n-webkit-backdrop-filter: blur(24px);\nborder: 1px solid rgba(255, 255, 255, 0.3);\nbox-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);"
+      ]
+    },
+    "mobileState": {
+      "bodyDark": false,
+      "themeToggleText": "🌙",
+      "containerFlexDirection": "column",
+      "previewRect": {
+        "x": 16,
+        "y": 16,
+        "width": 358,
+        "height": 300,
+        "top": 16,
+        "right": 374,
+        "bottom": 316,
+        "left": 16
+      },
+      "controlsRect": {
+        "x": 16,
+        "y": 316,
+        "width": 358,
+        "height": 574.78125,
+        "top": 316,
+        "right": 374,
+        "bottom": 890.78125,
+        "left": 16
+      },
+      "scrollWidth": 390,
+      "clientWidth": 390
+    }
+  }
+}
