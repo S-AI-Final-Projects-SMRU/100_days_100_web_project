@@ -67,3 +67,32 @@ No frameworks, no build tools — just clean, dependency-free front-end code.
 ---
 
 ## 📂 Project Structure
+
+```text
+Escape_Room/
+├── images/
+│   └── image.png
+├── index.html
+├── preview.png
+├── README.md
+├── script.js
+└── style.css
+```
+
+---
+
+## 🧪 Running & Testing (`R60-T003`)
+
+Serve the game locally from the repository root:
+
+```bash
+npx serve public/Escape_Room -p 3000
+```
+
+To run the automated Playwright regression test covering normal button flow (`START`, `.hotspot`, `TERMINAL`, `EXIT`, empty terminal input) and failed-asset fallback behavior (`images/image.png` 404 + blocked Google Fonts):
+
+```bash
+node tests/course/r60-t003.mjs
+```
+
+The script starts a local `serve` server on an ephemeral port, verifies readable dark fallback styling and `#asset-fallback-notice` visibility when assets fail, confirms all buttons remain functional with zero unexpected page errors, and cleans up the browser and server on exit.

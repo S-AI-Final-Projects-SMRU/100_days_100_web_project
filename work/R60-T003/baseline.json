@@ -1,0 +1,16 @@
+{
+  "pageErrors": [],
+  "beforeStart": {
+    "bodyBg": "rgba(0, 0, 0, 0)",
+    "mainBg": "rgba(0, 0, 0, 0.5)",
+    "noticeExists": false,
+    "mainHasFallbackClass": false,
+    "startBtnText": "START",
+    "timerColor": "rgb(255, 255, 255)"
+  },
+  "afterStart": {
+    "docDisplay": "block",
+    "docBorder": "1px solid rgba(71, 231, 63, 0.3)",
+    "terminalBtnDisplay": "block"
+  }
+}

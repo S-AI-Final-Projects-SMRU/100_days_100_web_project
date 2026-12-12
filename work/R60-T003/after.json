@@ -1,0 +1,18 @@
+{
+  "chromiumVersion": "159.0.8154.6",
+  "pageErrors": [],
+  "beforeStart": {
+    "bodyBg": "rgb(7, 16, 11)",
+    "mainHasFallbackClass": true,
+    "noticeExists": true,
+    "noticeDisplay": "block",
+    "noticeText": "LAB VISUAL FEED OFFLINE — INTERACTIVE HOTSPOTS & TERMINAL REMAIN ACTIVE",
+    "startBtnText": "START",
+    "timerColor": "rgb(255, 255, 255)"
+  },
+  "afterStart": {
+    "docDisplay": "block",
+    "docBorder": "1px dashed rgba(71, 231, 63, 0.65)",
+    "terminalBtnDisplay": "block"
+  }
+}

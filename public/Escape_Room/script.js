@@ -11,6 +11,17 @@ document.addEventListener("DOMContentLoaded", () => {
     const content = document.querySelector(".content");
     const exit = document.querySelector(".b3");
     const timer = document.querySelector(".timer");
+    const fallbackNotice = document.getElementById("asset-fallback-notice");
+
+    // Provide a readable fallback scene if the background image asset fails to load
+    const bgProbe = new Image();
+    bgProbe.addEventListener("error", () => {
+        main.classList.add("asset-fallback");
+        if (fallbackNotice) {
+            fallbackNotice.hidden = false;
+        }
+    });
+    bgProbe.src = "images/image.png";
 
     let timeLeft = 120;
     let interval;
