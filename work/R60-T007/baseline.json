@@ -1,0 +1,109 @@
+{
+  "capturedAt": "2026-12-09T16:15:07.168Z",
+  "target": "public/Glassmorphism-Generator/index.html",
+  "requests": [
+    "/",
+    "/style.css",
+    "/script.js"
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "initial": {
+    "blurVal": "10px",
+    "blurInput": "10",
+    "opacityVal": "0.2",
+    "shadowVal": "0.3",
+    "colorInput": "#ffffff",
+    "cssOutput": "background: rgba(255, 255, 255, 0.2);\nbackdrop-filter: blur(10px);\n-webkit-backdrop-filter: blur(10px);\nborder: 1px solid rgba(255, 255, 255, 0.3);\nbox-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);",
+    "themeText": "🌙",
+    "bodyDark": false,
+    "bodyBg": "rgb(243, 244, 246)",
+    "cardBg": "rgba(255, 255, 255, 0.2)",
+    "cardBackdrop": "blur(10px)",
+    "cardBoxShadow": "rgba(0, 0, 0, 0.3) 0px 8px 32px 0px",
+    "layoutDesktop": {
+      "flexDirection": "row",
+      "previewRect": {
+        "x": 140,
+        "y": 60,
+        "width": 468,
+        "height": 600,
+        "top": 60,
+        "right": 608,
+        "bottom": 660,
+        "left": 140
+      },
+      "controlsRect": {
+        "x": 608,
+        "y": 60,
+        "width": 532,
+        "height": 600,
+        "top": 60,
+        "right": 1140,
+        "bottom": 660,
+        "left": 608
+      },
+      "cardRect": {
+        "x": 214,
+        "y": 291,
+        "width": 320,
+        "height": 138,
+        "top": 291,
+        "right": 534,
+        "bottom": 429,
+        "left": 214
+      },
+      "themeRect": {
+        "x": 1066,
+        "y": 92,
+        "width": 42,
+        "height": 42,
+        "top": 92,
+        "right": 1108,
+        "bottom": 134,
+        "left": 1066
+      }
+    }
+  },
+  "afterInteraction": {
+    "blurVal": "24px",
+    "opacityVal": "0.45",
+    "shadowVal": "0.5",
+    "cssOutput": "background: rgba(56, 189, 248, 0.45);\nbackdrop-filter: blur(24px);\n-webkit-backdrop-filter: blur(24px);\nborder: 1px solid rgba(255, 255, 255, 0.3);\nbox-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);",
+    "themeText": "☀️",
+    "bodyDark": true,
+    "bodyBg": "rgb(31, 41, 55)",
+    "cardBg": "rgba(56, 189, 248, 0.45)",
+    "cardBackdrop": "blur(24px)",
+    "cardBoxShadow": "rgba(0, 0, 0, 0.5) 0px 8px 32px 0px",
+    "copyBtnText": "Copied!",
+    "copiedTexts": [
+      "background: rgba(56, 189, 248, 0.45);\nbackdrop-filter: blur(24px);\n-webkit-backdrop-filter: blur(24px);\nborder: 1px solid rgba(255, 255, 255, 0.3);\nbox-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);"
+    ]
+  },
+  "mobileLayout": {
+    "flexDirection": "column",
+    "previewRect": {
+      "x": 16,
+      "y": 16,
+      "width": 358,
+      "height": 300,
+      "top": 16,
+      "right": 374,
+      "bottom": 316,
+      "left": 16
+    },
+    "controlsRect": {
+      "x": 16,
+      "y": 316,
+      "width": 358,
+      "height": 574.78125,
+      "top": 316,
+      "right": 374,
+      "bottom": 890.78125,
+      "left": 16
+    },
+    "scrollWidth": 390,
+    "clientWidth": 390
+  }
+}
