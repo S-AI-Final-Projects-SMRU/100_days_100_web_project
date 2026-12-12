@@ -1,0 +1,102 @@
+{
+  "capturedAt": "2026-12-12T16:30:11.724Z",
+  "target": "public/Stydy-Sync/index.html",
+  "desktop": {
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "pageErrors": [],
+    "consoleErrors": [],
+    "motionAndAnchors": {
+      "prefersReducedMotionMatch": true,
+      "htmlScrollBehavior": "smooth",
+      "s1TransitionDuration": "0.25s",
+      "i1TransitionDuration": "0.5s",
+      "cardTransitionDuration": "0.25s",
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "anchors": {
+        "p1": "Very proud to introduce",
+        "p2": "Seamless Learning for Brighter Futures",
+        "p3": "Our inovative platform offers an effortless and seamless approach to \n                    Learning, empowering students of all ages to achieve Brighter Futures.\n                    Join us on a transformative journey to simply education and unlock\n                    your full potential.",
+        "p4": "Start Now"
+      }
+    },
+    "focusStates": {
+      "p4": {
+        "id": "p4",
+        "tag": "A",
+        "outlineStyle": "auto",
+        "outlineWidth": "1px",
+        "outlineColor": "rgb(0, 95, 204)",
+        "boxShadow": "none"
+      },
+      "p5": {
+        "id": "p5",
+        "tag": "A",
+        "outlineStyle": "auto",
+        "outlineWidth": "1px",
+        "outlineColor": "rgb(0, 95, 204)",
+        "boxShadow": "none"
+      },
+      "name": {
+        "id": "name",
+        "tag": "INPUT",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(15, 23, 42)",
+        "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+      }
+    }
+  },
+  "mobile": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "pageErrors": [],
+    "consoleErrors": [],
+    "motionAndAnchors": {
+      "prefersReducedMotionMatch": true,
+      "htmlScrollBehavior": "smooth",
+      "s1TransitionDuration": "0.25s",
+      "i1TransitionDuration": "0.5s",
+      "cardTransitionDuration": "0.25s",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "anchors": {
+        "p1": "Very proud to introduce",
+        "p2": "Seamless Learning for Brighter Futures",
+        "p3": "Our inovative platform offers an effortless and seamless approach to \n                    Learning, empowering students of all ages to achieve Brighter Futures.\n                    Join us on a transformative journey to simply education and unlock\n                    your full potential.",
+        "p4": "Start Now"
+      }
+    },
+    "focusStates": {
+      "p4": {
+        "id": "p4",
+        "tag": "A",
+        "outlineStyle": "auto",
+        "outlineWidth": "1px",
+        "outlineColor": "rgb(0, 95, 204)",
+        "boxShadow": "none"
+      },
+      "p5": {
+        "id": "p5",
+        "tag": "A",
+        "outlineStyle": "auto",
+        "outlineWidth": "1px",
+        "outlineColor": "rgb(0, 95, 204)",
+        "boxShadow": "none"
+      },
+      "name": {
+        "id": "name",
+        "tag": "INPUT",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(15, 23, 42)",
+        "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+      }
+    }
+  }
+}

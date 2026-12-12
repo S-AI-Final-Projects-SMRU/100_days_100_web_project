@@ -49,7 +49,25 @@ git clone https://github.com/dhairyagothi/100_days_100_web_project/tree/Main/pub
 
 ### 2️⃣ Open the Project
 
-Open the `index.html` file in your browser.
+Open the `index.html` file in your browser or serve the directory locally from the repository root:
+
+```bash
+./node_modules/.bin/serve public/Stydy-Sync -l tcp://127.0.0.1:4173 --no-clipboard --no-port-switching -L
+```
+
+### 3️⃣ Accessibility, Reduced Motion & Regression Check (`R60-T009`)
+
+Source anchors in [index.html](index.html):
+- `#p1`, `#p2`, `#p3`: hero eyebrow label, main headline, and supporting description.
+- `#p4`: primary `Start Now` CTA link.
+
+[style.css](style.css) honors `@media (prefers-reduced-motion: reduce)` (disabling smooth scrolling, CSS transitions, and hover transforms) and applies explicit `3px solid` `:focus-visible` outlines across links, buttons, and the newsletter email input (`#name`).
+
+Run the Playwright check from the repository root:
+
+```bash
+node tests/course/r60-t009.mjs
+```
 
 ---
 

@@ -1,0 +1,399 @@
+{
+  "check": "R60-T009",
+  "targetPage": "public/Stydy-Sync/index.html",
+  "anchors": [
+    "#p1",
+    "#p2",
+    "#p3",
+    "#p4"
+  ],
+  "status": "PASS",
+  "ranAt": "2026-12-12T16:33:42.885Z",
+  "toolVersions": {
+    "node": "v26.14.0",
+    "playwright": "1.65.2",
+    "serve": "^14.2.6",
+    "chromium": "159.0.8154.6"
+  },
+  "expected": {
+    "reducedMotionScrollBehavior": "auto",
+    "reducedMotionTransitionDuration": "0s",
+    "focusVisibleOutlineStyle": "solid",
+    "minFocusOutlineWidthPx": 3,
+    "desktopCardsColumns": 3,
+    "mobileCardsColumns": 1,
+    "pageErrors": 0,
+    "consoleErrors": 0
+  },
+  "actual": {
+    "defaultMotionDesktop": {
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "reducedMotion": "no-preference",
+      "motionAndLayout": {
+        "prefersReducedMotionMatch": false,
+        "htmlScrollBehavior": "smooth",
+        "s1TransitionDuration": "0.25s",
+        "i1TransitionDuration": "0.5s",
+        "cardTransitionDuration": "0.25s",
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "anchors": {
+          "p1Text": "Very proud to introduce",
+          "p2Text": "Seamless Learning for Brighter Futures",
+          "p3Text": "Our inovative platform offers an effortless and seamless approach to \n                    Learning, empowering students of all ages to achieve Brighter Futures.\n                    Join us on a transformative journey to simply education and unlock\n                    your full potential.",
+          "p4Text": "Start Now",
+          "p1Box": {
+            "x": 72,
+            "y": 178.5625,
+            "width": 250.453125,
+            "height": 34.9375,
+            "top": 178.5625,
+            "right": 322.453125,
+            "bottom": 213.5,
+            "left": 72
+          },
+          "p2Box": {
+            "x": 72,
+            "y": 237.5,
+            "width": 572,
+            "height": 126.6875,
+            "top": 237.5,
+            "right": 644,
+            "bottom": 364.1875,
+            "left": 72
+          },
+          "p3Box": {
+            "x": 72,
+            "y": 388.1875,
+            "width": 520,
+            "height": 124.25,
+            "top": 388.1875,
+            "right": 592,
+            "bottom": 512.4375,
+            "left": 72
+          },
+          "p4Box": {
+            "x": 100,
+            "y": 553.03125,
+            "width": 74.671875,
+            "height": 18,
+            "top": 553.03125,
+            "right": 174.671875,
+            "bottom": 571.03125,
+            "left": 100
+          }
+        },
+        "cardsCount": 6,
+        "cardsColumns": 3
+      },
+      "focusStates": {
+        "p4": {
+          "id": "p4",
+          "tag": "A",
+          "outlineStyle": "solid",
+          "outlineWidth": "3px",
+          "outlineColor": "rgb(255, 255, 255)",
+          "outlineOffset": "3px",
+          "rect": {
+            "x": 100,
+            "y": 553.03125,
+            "width": 74.671875,
+            "height": 18,
+            "top": 553.03125,
+            "right": 174.671875,
+            "bottom": 571.03125,
+            "left": 100
+          }
+        },
+        "p5": {
+          "id": "p5",
+          "tag": "A",
+          "outlineStyle": "solid",
+          "outlineWidth": "3px",
+          "outlineColor": "rgb(29, 78, 216)",
+          "outlineOffset": "3px",
+          "rect": {
+            "x": 247.671875,
+            "y": 554.03125,
+            "width": 70.84375,
+            "height": 18,
+            "top": 554.03125,
+            "right": 318.515625,
+            "bottom": 572.03125,
+            "left": 247.671875
+          }
+        },
+        "name": {
+          "id": "name",
+          "tag": "INPUT",
+          "outlineStyle": "solid",
+          "outlineWidth": "3px",
+          "outlineColor": "rgb(15, 23, 42)",
+          "outlineOffset": "0px",
+          "rect": {
+            "x": 666.03125,
+            "y": 2717.8125,
+            "width": 363.4375,
+            "height": 44.59375,
+            "top": 2717.8125,
+            "right": 1029.46875,
+            "bottom": 2762.40625,
+            "left": 666.03125
+          }
+        }
+      },
+      "externalStubsCount": 2,
+      "pageErrorsCount": 0,
+      "consoleErrorsCount": 0
+    },
+    "reducedMotionDesktop": {
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "reducedMotion": "reduce",
+      "motionAndLayout": {
+        "prefersReducedMotionMatch": true,
+        "htmlScrollBehavior": "auto",
+        "s1TransitionDuration": "0s",
+        "i1TransitionDuration": "0s",
+        "cardTransitionDuration": "0s",
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "anchors": {
+          "p1Text": "Very proud to introduce",
+          "p2Text": "Seamless Learning for Brighter Futures",
+          "p3Text": "Our inovative platform offers an effortless and seamless approach to \n                    Learning, empowering students of all ages to achieve Brighter Futures.\n                    Join us on a transformative journey to simply education and unlock\n                    your full potential.",
+          "p4Text": "Start Now",
+          "p1Box": {
+            "x": 72,
+            "y": 178.5625,
+            "width": 250.453125,
+            "height": 34.9375,
+            "top": 178.5625,
+            "right": 322.453125,
+            "bottom": 213.5,
+            "left": 72
+          },
+          "p2Box": {
+            "x": 72,
+            "y": 237.5,
+            "width": 572,
+            "height": 126.6875,
+            "top": 237.5,
+            "right": 644,
+            "bottom": 364.1875,
+            "left": 72
+          },
+          "p3Box": {
+            "x": 72,
+            "y": 388.1875,
+            "width": 520,
+            "height": 124.25,
+            "top": 388.1875,
+            "right": 592,
+            "bottom": 512.4375,
+            "left": 72
+          },
+          "p4Box": {
+            "x": 100,
+            "y": 553.03125,
+            "width": 74.671875,
+            "height": 18,
+            "top": 553.03125,
+            "right": 174.671875,
+            "bottom": 571.03125,
+            "left": 100
+          }
+        },
+        "cardsCount": 6,
+        "cardsColumns": 3
+      },
+      "focusStates": {
+        "p4": {
+          "id": "p4",
+          "tag": "A",
+          "outlineStyle": "solid",
+          "outlineWidth": "3px",
+          "outlineColor": "rgb(255, 255, 255)",
+          "outlineOffset": "3px",
+          "rect": {
+            "x": 100,
+            "y": 553.03125,
+            "width": 74.671875,
+            "height": 18,
+            "top": 553.03125,
+            "right": 174.671875,
+            "bottom": 571.03125,
+            "left": 100
+          }
+        },
+        "p5": {
+          "id": "p5",
+          "tag": "A",
+          "outlineStyle": "solid",
+          "outlineWidth": "3px",
+          "outlineColor": "rgb(29, 78, 216)",
+          "outlineOffset": "3px",
+          "rect": {
+            "x": 247.671875,
+            "y": 554.03125,
+            "width": 70.84375,
+            "height": 18,
+            "top": 554.03125,
+            "right": 318.515625,
+            "bottom": 572.03125,
+            "left": 247.671875
+          }
+        },
+        "name": {
+          "id": "name",
+          "tag": "INPUT",
+          "outlineStyle": "solid",
+          "outlineWidth": "3px",
+          "outlineColor": "rgb(29, 78, 216)",
+          "outlineOffset": "2px",
+          "rect": {
+            "x": 666.03125,
+            "y": 377.8125,
+            "width": 363.4375,
+            "height": 44.59375,
+            "top": 377.8125,
+            "right": 1029.46875,
+            "bottom": 422.40625,
+            "left": 666.03125
+          }
+        }
+      },
+      "externalStubsCount": 2,
+      "pageErrorsCount": 0,
+      "consoleErrorsCount": 0
+    },
+    "reducedMotionMobile": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "reducedMotion": "reduce",
+      "motionAndLayout": {
+        "prefersReducedMotionMatch": true,
+        "htmlScrollBehavior": "auto",
+        "s1TransitionDuration": "0s",
+        "i1TransitionDuration": "0s",
+        "cardTransitionDuration": "0s",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "anchors": {
+          "p1Text": "Very proud to introduce",
+          "p2Text": "Seamless Learning for Brighter Futures",
+          "p3Text": "Our inovative platform offers an effortless and seamless approach to \n                    Learning, empowering students of all ages to achieve Brighter Futures.\n                    Join us on a transformative journey to simply education and unlock\n                    your full potential.",
+          "p4Text": "Start Now",
+          "p1Box": {
+            "x": 69.765625,
+            "y": 127,
+            "width": 250.453125,
+            "height": 34.9375,
+            "top": 127,
+            "right": 320.21875,
+            "bottom": 161.9375,
+            "left": 69.765625
+          },
+          "p2Box": {
+            "x": 24,
+            "y": 185.9375,
+            "width": 342,
+            "height": 70.375,
+            "top": 185.9375,
+            "right": 366,
+            "bottom": 256.3125,
+            "left": 24
+          },
+          "p3Box": {
+            "x": 24,
+            "y": 280.3125,
+            "width": 342,
+            "height": 186.375,
+            "top": 280.3125,
+            "right": 366,
+            "bottom": 466.6875,
+            "left": 24
+          },
+          "p4Box": {
+            "x": 85.234375,
+            "y": 507.28125,
+            "width": 74.671875,
+            "height": 18,
+            "top": 507.28125,
+            "right": 159.90625,
+            "bottom": 525.28125,
+            "left": 85.234375
+          }
+        },
+        "cardsCount": 6,
+        "cardsColumns": 1
+      },
+      "focusStates": {
+        "p4": {
+          "id": "p4",
+          "tag": "A",
+          "outlineStyle": "solid",
+          "outlineWidth": "3px",
+          "outlineColor": "rgb(255, 255, 255)",
+          "outlineOffset": "3px",
+          "rect": {
+            "x": 85.234375,
+            "y": 507.28125,
+            "width": 74.671875,
+            "height": 18,
+            "top": 507.28125,
+            "right": 159.90625,
+            "bottom": 525.28125,
+            "left": 85.234375
+          }
+        },
+        "p5": {
+          "id": "p5",
+          "tag": "A",
+          "outlineStyle": "solid",
+          "outlineWidth": "3px",
+          "outlineColor": "rgb(29, 78, 216)",
+          "outlineOffset": "3px",
+          "rect": {
+            "x": 232.90625,
+            "y": 508.28125,
+            "width": 70.84375,
+            "height": 18,
+            "top": 508.28125,
+            "right": 303.75,
+            "bottom": 526.28125,
+            "left": 232.90625
+          }
+        },
+        "name": {
+          "id": "name",
+          "tag": "INPUT",
+          "outlineStyle": "solid",
+          "outlineWidth": "3px",
+          "outlineColor": "rgb(29, 78, 216)",
+          "outlineOffset": "2px",
+          "rect": {
+            "x": 45,
+            "y": 400.046875,
+            "width": 300,
+            "height": 44.59375,
+            "top": 400.046875,
+            "right": 345,
+            "bottom": 444.640625,
+            "left": 45
+          }
+        }
+      },
+      "externalStubsCount": 2,
+      "pageErrorsCount": 0,
+      "consoleErrorsCount": 0
+    }
+  }
+}

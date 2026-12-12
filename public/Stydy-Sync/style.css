@@ -49,6 +49,27 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Explicit high-contrast keyboard focus indicators */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--primary-dark);
+  outline-offset: 3px;
+}
+
+#p4:focus-visible,
+.button a:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+footer a:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
 /* ── Header ── */
 
 header {
@@ -611,14 +632,18 @@ nav ul li a:hover {
   font-family: inherit;
   color: var(--text-primary);
   background: var(--bg-light);
-  outline: none;
   transition: var(--transition);
 }
 
 .khabar form input[type='email']:focus {
   border-color: var(--primary);
   background: white;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+}
+
+.khabar form input[type='email']:focus-visible {
+  outline: 3px solid var(--primary-dark);
+  outline-offset: 2px;
 }
 
 .khabar form button {
@@ -945,5 +970,32 @@ footer {
 
   .bottom {
     padding-top: 2rem;
+  }
+}
+
+/* Respect reduced motion across smooth scrolling, transitions, and hover transforms */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+
+  .button:hover,
+  .s1:hover,
+  .s2:hover,
+  .img-cont:hover .i1,
+  .card:hover,
+  .review:hover,
+  .khabar form button:hover,
+  .ic:hover {
+    transform: none;
   }
 }
