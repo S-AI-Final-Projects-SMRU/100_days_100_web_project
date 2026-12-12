@@ -139,23 +139,60 @@ async function run() {
       };
       window.__getActiveIntervalCount = () => activeIntervals.size;
 
+      const activeTimeouts = new Set();
+      const origSetTimeout = window.setTimeout.bind(window);
+      const origClearTimeout = window.clearTimeout.bind(window);
+      window.setTimeout = (handler, delay, ...args) => {
+        if (typeof handler !== 'function') {
+          const id = origSetTimeout(handler, delay, ...args);
+          activeTimeouts.add(id);
+          return id;
+        }
+        let id;
+        const wrapped = (...cbArgs) => {
+          activeTimeouts.delete(id);
+          return handler(...cbArgs);
+        };
+        id = origSetTimeout(wrapped, delay, ...args);
+        activeTimeouts.add(id);
+        return id;
+      };
+      window.clearTimeout = (id) => {
+        activeTimeouts.delete(id);
+        return origClearTimeout(id);
+      };
+      window.__getActiveTimeoutCount = () => activeTimeouts.size;
+
       const activeWinListeners = new Set();
       const activeDocListeners = new Set();
-      const makeKey = (type, fn, opts) => {
+      const activeElemListeners = new Set();
+      const makeKey = (type, fn, opts, target = null) => {
         const capture = typeof opts === 'boolean' ? opts : Boolean(opts && opts.capture);
-        return { type, fn, capture };
+        return { target, type, fn, capture };
       };
-      const addTracked = (set, type, fn, opts) => {
-        const entry = makeKey(type, fn, opts);
+      const addTracked = (set, type, fn, opts, target = null) => {
+        const entry = makeKey(type, fn, opts, target);
         for (const item of set) {
-          if (item.type === entry.type && item.fn === entry.fn && item.capture === entry.capture) return;
+          if (
+            item.target === entry.target &&
+            item.type === entry.type &&
+            item.fn === entry.fn &&
+            item.capture === entry.capture
+          ) {
+            return;
+          }
         }
         set.add(entry);
       };
-      const removeTracked = (set, type, fn, opts) => {
-        const entry = makeKey(type, fn, opts);
+      const removeTracked = (set, type, fn, opts, target = null) => {
+        const entry = makeKey(type, fn, opts, target);
         for (const item of set) {
-          if (item.type === entry.type && item.fn === entry.fn && item.capture === entry.capture) {
+          if (
+            item.target === entry.target &&
+            item.type === entry.type &&
+            item.fn === entry.fn &&
+            item.capture === entry.capture
+          ) {
             set.delete(item);
             return;
           }
@@ -166,6 +203,8 @@ async function run() {
       const origWinRemove = window.removeEventListener.bind(window);
       const origDocAdd = document.addEventListener.bind(document);
       const origDocRemove = document.removeEventListener.bind(document);
+      const origElemAdd = Element.prototype.addEventListener;
+      const origElemRemove = Element.prototype.removeEventListener;
       window.addEventListener = (type, fn, opts) => {
         if (typeof fn === 'function') addTracked(activeWinListeners, type, fn, opts);
         return origWinAdd(type, fn, opts);
@@ -182,9 +221,20 @@ async function run() {
         if (typeof fn === 'function') removeTracked(activeDocListeners, type, fn, opts);
         return origDocRemove(type, fn, opts);
       };
+      Element.prototype.addEventListener = function addElementListener(type, fn, opts) {
+        if (typeof fn === 'function') addTracked(activeElemListeners, type, fn, opts, this);
+        return origElemAdd.call(this, type, fn, opts);
+      };
+      Element.prototype.removeEventListener = function removeElementListener(type, fn, opts) {
+        if (typeof fn === 'function') removeTracked(activeElemListeners, type, fn, opts, this);
+        return origElemRemove.call(this, type, fn, opts);
+      };
       window.__getListenerCounts = () => ({
         activeWinListeners: activeWinListeners.size,
         activeDocListeners: activeDocListeners.size,
+        activeElemListeners: Array.from(activeElemListeners).filter(
+          (x) => x.target && x.target.isConnected
+        ).length,
         winTypes: Array.from(activeWinListeners).map((x) => x.type),
       });
 
@@ -228,6 +278,7 @@ async function run() {
         checked: items[0]?.checked,
         lastUpdate: localStorage.getItem('todoLastUpdateDate'),
         intervalsAtMount: window.__getActiveIntervalCount(),
+        timeoutsAtMount: window.__getActiveTimeoutCount(),
         listenersBeforeInteractions: window.__getListenerCounts(),
       };
     });
@@ -298,6 +349,7 @@ async function run() {
     // its internal global pointer/mouse listeners once on the first click)
     const runtimeAfterRound1 = await page.evaluate(() => ({
       activeIntervals: window.__getActiveIntervalCount(),
+      activeTimeouts: window.__getActiveTimeoutCount(),
       listeners: window.__getListenerCounts(),
     }));
 
@@ -334,9 +386,10 @@ async function run() {
     await filterSelect.selectOption('all');
     assert.equal(await page.locator('#root .TodoIcons').count(), 4, 'All filter must show all 4 cards');
 
-    // Verify no listeners or intervals leaked during repeated interactions
+    // Verify no listeners, intervals, or timeouts leaked during repeated interactions
     const runtimeAfterRound2 = await page.evaluate(() => ({
       activeIntervals: window.__getActiveIntervalCount(),
+      activeTimeouts: window.__getActiveTimeoutCount(),
       listeners: window.__getListenerCounts(),
     }));
     assert.equal(
@@ -344,10 +397,15 @@ async function run() {
       dailyResetState.intervalsAtMount,
       'Repeated interactions must not leak new intervals'
     );
+    assert.equal(
+      runtimeAfterRound2.activeTimeouts,
+      runtimeAfterRound1.activeTimeouts,
+      'Repeated interactions must not leak pending setTimeout timers'
+    );
     assert.deepEqual(
       runtimeAfterRound2.listeners,
       runtimeAfterRound1.listeners,
-      'Repeated interactions must not attach extra window/document listeners'
+      'Repeated interactions must not attach extra window/document/element listeners'
     );
 
     // 9. Second initialization (reload) must not duplicate #root DOM nodes or items

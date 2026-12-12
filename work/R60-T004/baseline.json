@@ -1,4 +1,6 @@
 {
+  "capturedAt": "2026-12-12T16:00:11.333Z",
+  "chromiumVersion": "159.0.8154.6",
   "mountCounts": {
     "rootChildren": 1,
     "headers": 1,
@@ -6,13 +8,15 @@
     "tagRadios": 2
   },
   "afterRapidAdd": {
-    "storedCount": 2,
-    "ids": [
-      "tl-e90f6b27-174f-4daa-8404-4179c8c7cace",
-      "tl-6bafb24c-3fd6-4ea1-8889-1c639b72df56"
+    "storedCount": 1,
+    "titles": [
+      "Rapid Task B"
     ],
-    "uniqueIds": 2,
-    "domCards": 2
+    "ids": [
+      "tl1797091210539"
+    ],
+    "uniqueIds": 1,
+    "domCards": 1
   },
   "darkToggle": {
     "initialDark": true,
@@ -28,7 +32,7 @@
   "afterReload": {
     "headers": 1,
     "todolists": 1,
-    "domCards": 2
+    "domCards": 1
   },
   "pageErrors": [],
   "consoleErrors": []

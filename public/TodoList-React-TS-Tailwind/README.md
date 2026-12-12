@@ -159,7 +159,7 @@ From the repository root (with dependencies installed in both the repository roo
 node tests/course/r60-t004.mjs
 ```
 
-The test starts the Vite dev server (`npm run dev`), mounts `#root` under React `<StrictMode>`, stubs native `window.print()`, verifies repeated initialization and double interactions (rapid task additions, dark-mode toggles, tag creation/reset, filters, and reload) produce single updates with unique IDs and no leaked timers/listeners or page errors, and cleans up browser and server processes on exit.
+The test spawns the local Vite dev server (`./node_modules/.bin/vite --host 127.0.0.1 --port <freePort> --strictPort` inside `public/TodoList-React-TS-Tailwind`, matching `npm run dev`'s `vite` server on an ephemeral localhost port), mounts `#root` under React `<StrictMode>`, stubs native `window.print()`, verifies repeated initialization and double interactions (rapid task additions, dark-mode toggles, tag creation/reset, filters, and reload) produce single updates with unique IDs and no leaked `setInterval`/`setTimeout` timers, `window`/`document`/connected-element listeners, or page errors, and cleans up browser and server processes on exit.
 
 ---
 
