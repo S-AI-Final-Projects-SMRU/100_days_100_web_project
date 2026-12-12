@@ -1,0 +1,14 @@
+{
+  "chromiumVersion": "159.0.8154.6",
+  "afterRapidAdd": {
+    "storedCount": 2,
+    "ids": [
+      "tl-662aa7fb-cda4-4e4a-a50d-94a44205fe30",
+      "tl-f61b90c5-0eb8-4c71-864e-3cc585eac9c9"
+    ],
+    "uniqueIds": 2,
+    "domCards": 2
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}
