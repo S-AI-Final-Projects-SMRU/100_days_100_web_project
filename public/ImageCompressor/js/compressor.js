@@ -2,8 +2,8 @@
  * Core Logic utilizing Web Workers and createImageBitmap
  */
 
-// Initialize persistent worker
-const worker = new Worker('/public/ImageCompressor/js/worker.js');
+// Initialize persistent worker relative to module URL so both subfolder and repo-root serving work
+const worker = new Worker(new URL('./worker.js', import.meta.url));
 let jobIdCounter = 0;
 const pendingJobs = new Map();
 

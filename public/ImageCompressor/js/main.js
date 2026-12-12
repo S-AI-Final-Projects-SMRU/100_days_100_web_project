@@ -257,17 +257,11 @@ function renderQueue() {
     fileQueue.forEach((item) => {
         const el = document.createElement('div');
         el.className = `queue-item ${item.status === 'compressing' ? 'compressing' : ''}`;
-        
-        let savingsBadge = '';
-        if (item.status === 'done' && item.result) {
-            const pct = item.result.savingsPercent;
-            if (pct > 0) {
-                savingsBadge = `<span class="item-savings savings-positive">Saved ${pct}%</span>`;
-            } else {
-                savingsBadge = `<span class="item-savings savings-neutral">Larger ${Math.abs(pct)}%</span>`;
-            }
-        }
-        
+
+        const dragHandle = document.createElement('div');
+        dragHandle.className = 'drag-handle';
+        dragHandle.innerHTML = '<i class="ph ph-dots-six-vertical"></i>';
+
         // Thumbnail handling
         let thumbSrc = '';
         if (item.result && item.result.compressedUrl) {
@@ -275,24 +269,49 @@ function renderQueue() {
         } else if (item.result && item.result.originalUrl) {
             thumbSrc = item.result.originalUrl;
         }
-        
-        el.innerHTML = `
-            <div class="drag-handle"><i class="ph ph-dots-six-vertical"></i></div>
-            ${thumbSrc ? `<img src="${thumbSrc}" class="item-thumbnail">` : `<div class="item-thumbnail"></div>`}
-            <div class="item-details">
-                <span class="item-name">${item.file.name}</span>
-                <div class="item-meta">
-                    ${item.status === 'done' ? `<span>${formatBytes(item.result.compressedSize)}</span>` : ''}
-                </div>
-                <div class="item-progress">
-                    <div class="bar" style="width: 100%"></div>
-                </div>
-            </div>
-            ${savingsBadge}
-            <div class="item-actions">
-                <button class="remove-btn" title="Remove"><i class="ph ph-trash"></i></button>
-            </div>
-        `;
+
+        const thumbEl = thumbSrc ? document.createElement('img') : document.createElement('div');
+        thumbEl.className = 'item-thumbnail';
+        if (thumbSrc) {
+            thumbEl.src = thumbSrc;
+            thumbEl.alt = item.file.name;
+        }
+
+        const details = document.createElement('div');
+        details.className = 'item-details';
+
+        // Assign filename via textContent so HTML characters render literally without injection
+        const nameSpan = document.createElement('span');
+        nameSpan.className = 'item-name';
+        nameSpan.textContent = item.file.name;
+
+        const meta = document.createElement('div');
+        meta.className = 'item-meta';
+        if (item.status === 'done' && item.result) {
+            const sizeSpan = document.createElement('span');
+            sizeSpan.textContent = formatBytes(item.result.compressedSize);
+            meta.appendChild(sizeSpan);
+        }
+
+        const progress = document.createElement('div');
+        progress.className = 'item-progress';
+        progress.innerHTML = '<div class="bar" style="width: 100%"></div>';
+
+        details.append(nameSpan, meta, progress);
+        el.append(dragHandle, thumbEl, details);
+
+        if (item.status === 'done' && item.result) {
+            const pct = item.result.savingsPercent;
+            const savingsSpan = document.createElement('span');
+            savingsSpan.className = `item-savings ${pct > 0 ? 'savings-positive' : 'savings-neutral'}`;
+            savingsSpan.textContent = pct > 0 ? `Saved ${pct}%` : `Larger ${Math.abs(pct)}%`;
+            el.appendChild(savingsSpan);
+        }
+
+        const actions = document.createElement('div');
+        actions.className = 'item-actions';
+        actions.innerHTML = '<button class="remove-btn" title="Remove"><i class="ph ph-trash"></i></button>';
+        el.appendChild(actions);
         
         // Click item to open modal
         el.addEventListener('click', (e) => {

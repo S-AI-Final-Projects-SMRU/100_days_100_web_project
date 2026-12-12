@@ -1,0 +1,41 @@
+{
+  "capturedAt": "2026-12-11T10:24:40.941Z",
+  "target": "public/ImageCompressor/index.html",
+  "pageErrors": [],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "initial": {
+    "dataTheme": "dark",
+    "themeIconClass": "ph ph-sun",
+    "globalStatsHidden": true,
+    "totalSavedStat": "0 MB"
+  },
+  "afterThemeToggle": {
+    "dataTheme": "light",
+    "themeIconClass": "ph ph-moon"
+  },
+  "afterToast": {
+    "toastCount": 1,
+    "toastText": "Skipped bad-.txt - Invalid format",
+    "toastInjectedImgs": 1,
+    "xssCalls": [
+      "toast"
+    ]
+  },
+  "afterQueue": {
+    "globalStatsHidden": false,
+    "totalSavedStat": "0 Bytes",
+    "itemNameText": "img-.png",
+    "itemNameHtml": "img-<img src=\"x\" onerror=\"window.__xssCalls.push('queue')\">.png",
+    "itemNameInjectedImgs": 1,
+    "xssCalls": [
+      "toast",
+      "queue",
+      "queue"
+    ]
+  }
+}
