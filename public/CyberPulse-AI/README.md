@@ -1,92 +1,51 @@
-# 💰 Expense Tracker
+# 🛡️ CyberPulse-AI (PhishGuard AI Terminal)
 
-A modern and responsive Expense Tracker application that helps users efficiently manage their personal finances. Users can record income and expenses, monitor their financial health through an interactive dashboard, and visualize spending patterns with insightful charts and statistics.
-
----
-
-# ✨ Features
-
-* Add income and expense transactions
-* Record amount, category, date, and description
-* Real-time balance calculation
-* Dashboard with financial summary
-* Total Income, Total Expenses, Savings Rate
-* Average transaction statistics
-* Category-wise expense breakdown
-* Circular indicator for highest spending category
-* Transaction history
-* Backup data option
-* Clear all data option
-* Fully responsive UI
-* Dark mode interface
+A client-side educational URL phishing-risk analyzer presented in a Matrix-inspired terminal interface, built with HTML5, CSS3, Canvas, and Vanilla JavaScript.
 
 ---
 
-# 🛠 Technologies Used
+## ✨ Features
 
-* HTML5
-* CSS3
-* JavaScript (ES6)
-* Local Storage API
-
----
-
-# 🚀 Installation
-
-1. Clone the repository.
-2. Navigate to the `expense_Tracker` folder.
-3. Open `index.html` in your browser.
-
-No installation or dependencies are required.
+- **Matrix Background (`#matrix-canvas`)**: Full-viewport `<canvas>` animation (`initMatrix()`), throttled automatically when `prefers-reduced-motion: reduce` is enabled.
+- **Terminal Boot Sequence (`#bootLog`)**: Populates startup diagnostics (`bootSequence()`) on page load.
+- **Rule-Based URL Heuristic Scanner (`#scanPanel` & `#scanForm`)**: Evaluates suspicious keywords, `@` authority tricks, unencrypted `http://` usage, excessive subdomains, hyphenated brand patterns, and raw IP hosts (`analyzeUrl()`).
+- **Live Terminal Log & Result Cards**: Streams scan progress into `#liveLog` and renders verdict (`SAFE SIGNAL` / `SUSPICIOUS ACTIVITY` / `THREAT DETECTED`), threat score (`0–100`), confidence percentage, and explanation bullets.
 
 ---
 
-# 📖 Usage
-
-* Add income or expense entries.
-* View your updated balance instantly.
-* Monitor spending through charts and summaries.
-* Backup your data whenever needed.
-* Clear stored data if required.
-
----
-
-# 📁 Project Structure
+## 📁 Project Structure
 
 ```text
-expense_Tracker/
-│── index.html
-│── style.css
-│── script.js
+CyberPulse-AI/
+├── index.html
+├── style.css
+├── script.js
 └── README.md
 ```
 
 ---
 
-# 📸 Screenshots
+## 🚀 Local Setup & Verification (`R60-T010`)
 
-Add screenshots or GIFs of the application here.
+- **Entry point:** [index.html](index.html) (`public/CyberPulse-AI/index.html`)
+- **Source anchors:** `#matrix-canvas`, `#bootLog`, `#scanPanel`, `#scanForm`
 
----
+Serve the project locally from the repository root:
 
-# 🚀 Future Enhancements
+```bash
+./node_modules/.bin/serve public/CyberPulse-AI -l tcp://127.0.0.1:4173 --no-clipboard --no-port-switching -L
+```
 
-* Monthly analytics
-* Export to PDF/Excel
-* Authentication
-* Cloud synchronization
-* Budget planning
-* Multiple currencies
-* Expense reminders
+Run the Playwright behavioral & temporary-mutation regression check from the repository root:
 
----
+```bash
+node tests/course/r60-t010.mjs
+```
 
-# 🤝 Contributing
-
-Contributions are welcome. Feel free to fork the repository, create a feature branch, and submit a Pull Request.
+The test verifies initial state (`#matrix-canvas`, `#bootLog`, `#scanPanel`, `#scanForm`), safe (`https://example.com` -> `SAFE SIGNAL`, score `0`) and threat (`http://secure-bank-login.com` -> `THREAT DETECTED`, score `70`) scans on the real page, and confirms that an in-memory temporary fixture with `#scanForm`'s `submit` listener removed fails the exact same behavioral assertions while leaving the application source untouched.
 
 ---
 
-# 📄 License
+## 📄 Disclaimer
 
-This project is part of the **100 Days 100 Web Projects** collection.
+Educational heuristic tool only — not a production malware or phishing detector. Part of the **100 Days 100 Web Projects** collection.
