@@ -11,12 +11,19 @@ export function showToast(message, type = 'info', iconClass = 'ph-info') {
     const container = document.getElementById('toastContainer');
     const toast = document.createElement('div');
     toast.className = `toast toast-${type}`;
-    
-    toast.innerHTML = `
-        <i class="ph ${iconClass}" style="font-size: 1.25rem;"></i>
-        <span>${message}</span>
-    `;
-    
+
+    const icon = document.createElement('i');
+    icon.classList.add('ph');
+    if (iconClass) {
+        icon.classList.add(String(iconClass));
+    }
+    icon.style.fontSize = '1.25rem';
+
+    // Render message via textContent so filenames/messages cannot inject HTML or event handlers
+    const textSpan = document.createElement('span');
+    textSpan.textContent = String(message);
+
+    toast.append(icon, textSpan);
     container.appendChild(toast);
     
     setTimeout(() => {
