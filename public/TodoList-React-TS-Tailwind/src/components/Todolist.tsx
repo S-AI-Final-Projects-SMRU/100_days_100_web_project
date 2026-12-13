@@ -23,6 +23,15 @@ const STORAGE_KEYS = {
 
 const DEFAULT_TAGS = ['personal', 'work'];
 
+let fallbackIdCounter = 0;
+function createTodoId(): string {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return `tl-${crypto.randomUUID()}`;
+  }
+  fallbackIdCounter += 1;
+  return `tl-${Date.now()}-${fallbackIdCounter}`;
+}
+
 function loadFromStorage<T>(key: string, fallback: T): T {
   try {
     const raw = localStorage.getItem(key);
@@ -45,29 +54,25 @@ function Todolist() {
   const [activeTag, setActiveTag] = useState<string>('personal');
   const [filter, setFilter] = useState<string>('all');
 
-  // Save helpers
-  const saveItems = (updated: TodoItem[]) => {
-    localStorage.setItem(STORAGE_KEYS.ITEMS, JSON.stringify(updated));
-    setItems(updated);
-  };
+  // Persist items & tags idempotently after state updates
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.ITEMS, JSON.stringify(items));
+  }, [items]);
 
-  const saveTags = (updated: string[]) => {
-    localStorage.setItem(STORAGE_KEYS.TAGS, JSON.stringify(updated));
-    setTags(updated);
-  };
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.TAGS, JSON.stringify(tags));
+  }, [tags]);
 
   // Daily reset for recurring tasks
   useEffect(() => {
     const lastUpdate = localStorage.getItem(STORAGE_KEYS.LAST_UPDATE);
     const today = new Date().toLocaleDateString();
     if (lastUpdate !== today) {
-      setItems((prev) => {
-        const reset = prev.map((todo) =>
+      setItems((prev) =>
+        prev.map((todo) =>
           todo.recurring && todo.checked ? { ...todo, checked: false } : todo
-        );
-        localStorage.setItem(STORAGE_KEYS.ITEMS, JSON.stringify(reset));
-        return reset;
-      });
+        )
+      );
       localStorage.setItem(STORAGE_KEYS.LAST_UPDATE, today);
     }
   }, []);
@@ -82,39 +87,38 @@ function Todolist() {
     id: string,
     field: keyof Pick<TodoItem, 'checked' | 'pinned' | 'recurring'>
   ) => {
-    const updated = items.map((todo) =>
-      todo.id === id ? { ...todo, [field]: !todo[field] } : todo
+    setItems((prev) =>
+      prev.map((todo) => (todo.id === id ? { ...todo, [field]: !todo[field] } : todo))
     );
-    saveItems(updated);
   };
 
   const removeItem = (id: string) => {
-    saveItems(items.filter((todo) => todo.id !== id));
+    setItems((prev) => prev.filter((todo) => todo.id !== id));
   };
 
   const addItem = () => {
     const title = inputRef.current?.value.trim() ?? '';
     if (!title || !activeTag) return;
     const newItem: TodoItem = {
-      id: 'tl' + Date.now(),
+      id: createTodoId(),
       title,
       pinned: false,
       checked: false,
       recurring: false,
       tag: activeTag,
     };
-    saveItems([...items, newItem]);
+    setItems((prev) => [...prev, newItem]);
     if (inputRef.current) inputRef.current.value = '';
   };
 
   const addTag = () => {
     const tag = tagRef.current?.value.trim() ?? '';
-    if (!tag || tags.includes(tag)) return;
-    saveTags([...tags, tag]);
+    if (!tag) return;
+    setTags((prev) => (prev.includes(tag) ? prev : [...prev, tag]));
     if (tagRef.current) tagRef.current.value = '';
   };
 
-  const resetTags = () => saveTags(DEFAULT_TAGS);
+  const resetTags = () => setTags(DEFAULT_TAGS);
 
   const renderItem = (todo: TodoItem) => (
     <div

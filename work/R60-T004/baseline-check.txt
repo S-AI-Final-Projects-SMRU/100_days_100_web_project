@@ -1,0 +1,13 @@
+FAIL R60-T004: AssertionError [ERR_ASSERTION]: Rapid double add must store both items (total 3 with seed)
+
+2 !== 3
+
+    at run (file:///Users/adrisha/100_days_100_web_project/tests/course/r60-t004.mjs:316:12) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 2,
+  expected: 3,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+EXIT_CODE=1

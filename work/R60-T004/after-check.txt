@@ -1,0 +1,2 @@
+PASS R60-T004: #root initialization, double-interaction, timer/listener, and stubbed export checks passed.
+EXIT_CODE=0

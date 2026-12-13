@@ -1,0 +1,41 @@
+{
+  "capturedAt": "2026-12-12T16:01:04.578Z",
+  "chromiumVersion": "159.0.8154.6",
+  "mountCounts": {
+    "rootChildren": 1,
+    "headers": 1,
+    "todolists": 1,
+    "tagRadios": 2
+  },
+  "afterRapidAdd": {
+    "storedCount": 2,
+    "titles": [
+      "Rapid Task A",
+      "Rapid Task B"
+    ],
+    "ids": [
+      "tl-67984429-9fa9-4221-b006-115a5c6bcc54",
+      "tl-f6ea30bd-d2aa-418e-b16e-9800a923cfd6"
+    ],
+    "uniqueIds": 2,
+    "domCards": 2
+  },
+  "darkToggle": {
+    "initialDark": true,
+    "afterFirstToggle": false,
+    "afterSecondToggle": true
+  },
+  "printCalls": 2,
+  "tagsAfterDup": [
+    "personal",
+    "work",
+    "study"
+  ],
+  "afterReload": {
+    "headers": 1,
+    "todolists": 1,
+    "domCards": 2
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}
